@@ -1,0 +1,2294 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>가공 현장 불량 진단 &amp; 용어 가이드</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'control-bezel': '#0F172A',
+        'on-control-bezel': '#F8FAFC',
+        'bezel-surface': '#1E293B',
+        'on-bezel-surface': '#E2E8F0',
+        'bezel-border': '#334155',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#0F172A',
+        'surface-muted': '#E2E8F0',
+        'on-surface-muted': '#3F465C',
+        'outline': '#CBD5E1',
+        'outline-strong': '#94A3B8',
+        'cobalt-blue': '#2563EB',
+        'on-cobalt-blue': '#FFFFFF',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'cobalt-tint': '#EEF0FF',
+        'on-cobalt-tint': '#002A78',
+        'signal-green': '#059669',
+        'on-signal-green': '#002114',
+        'signal-green-tint': '#BEFFDC',
+        'on-signal-green-tint': '#002114',
+        'safety-amber': '#D97706',
+        'on-safety-amber': '#2F1500',
+        'safety-amber-bg': '#FFFBEB',
+        'on-safety-amber-bg': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'touch-target': '56px',
+        'panel-pad': '20px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'key-press': '80ms',
+        'panel-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'panel-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@500;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media print {
+      body { background: #FFFFFF !important; color: #0F172A !important; }
+      header nav { display: none !important; }
+      body:has(#a4-sheet-modal:not([hidden])) header,
+      body:has(#a4-sheet-modal:not([hidden])) #view-glossary,
+      body:has(#a4-sheet-modal:not([hidden])) #view-quiz,
+      body:has(#a4-sheet-modal:not([hidden])) #view-quality,
+      body:has(#a4-sheet-modal:not([hidden])) #terminology-panel,
+      body:has(#a4-sheet-modal:not([hidden])) #view-diagnosis .diag-focus-wrap > :not(#a4-sheet-modal),
+      body.printing-a4 header,
+      body.printing-a4 #view-glossary,
+      body.printing-a4 #view-quiz,
+      body.printing-a4 #view-quality,
+      body.printing-a4 #terminology-panel,
+      body.printing-a4 #view-diagnosis .diag-focus-wrap > :not(#a4-sheet-modal) {
+        display: none !important;
+      }
+      body:has(#a4-sheet-modal:not([hidden])) #view-diagnosis,
+      body:has(#a4-sheet-modal:not([hidden])) #view-diagnosis .diag-focus-wrap,
+      body.printing-a4 #view-diagnosis,
+      body.printing-a4 #view-diagnosis .diag-focus-wrap {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      #a4-sheet-modal {
+        border: none !important;
+        padding: 0 !important;
+      }
+      #close-a4-btn,
+      #print-a4-btn {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-control-bezel text-on-surface font-body antialiased overflow-x-hidden">
+
+  <div class="min-h-screen flex flex-col bg-control-bezel">
+
+    <!-- 상단 제어반 헤더 바 -->
+    <header class="bg-control-bezel text-on-control-bezel border-b-2 border-bezel-border">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6 pt-3 sm:pt-4 pb-2.5 sm:pb-3 flex flex-col gap-2.5 sm:gap-3">
+
+        <!-- 4개 상단 탭 내비게이션 -->
+        <nav aria-label="화면 전환 메뉴" class="grid grid-cols-2 lg:grid-cols-4 gap-2 pb-2.5 sm:pb-3 border-b-2 border-bezel-border">
+          <button type="button" data-view="diagnosis" aria-current="page" class="nav-view-btn min-h-[48px] sm:min-h-touch-target px-3 sm:px-4 py-2 sm:py-2.5 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded-sm inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 transition-colors duration-key-press ease-key-press">
+            <span class="material-symbols-outlined text-title-md sm:text-headline-md shrink-0" aria-hidden="true">precision_manufacturing</span>
+            <span data-design-text-token="label-lg" class="font-label text-body-md sm:text-label-lg whitespace-nowrap">불량 진단</span>
+          </button>
+          <button type="button" data-view="glossary" class="nav-view-btn min-h-[48px] sm:min-h-touch-target px-3 sm:px-4 py-2 sm:py-2.5 bg-bezel-surface text-on-bezel-surface border-2 border-bezel-border rounded-sm inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 transition-colors duration-key-press ease-key-press hover:border-cobalt-blue">
+            <span class="material-symbols-outlined text-title-md sm:text-headline-md shrink-0" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-body-md sm:text-label-lg whitespace-nowrap">현장 용어 사전</span>
+          </button>
+          <button type="button" data-view="quiz" class="nav-view-btn min-h-[48px] sm:min-h-touch-target px-3 sm:px-4 py-2 sm:py-2.5 bg-bezel-surface text-on-bezel-surface border-2 border-bezel-border rounded-sm inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 transition-colors duration-key-press ease-key-press hover:border-cobalt-blue">
+            <span class="material-symbols-outlined text-title-md sm:text-headline-md shrink-0" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-lg" class="font-label text-body-md sm:text-label-lg whitespace-nowrap">용어 퀴즈</span>
+          </button>
+          <button type="button" data-view="quality" class="nav-view-btn min-h-[48px] sm:min-h-touch-target px-3 sm:px-4 py-2 sm:py-2.5 bg-bezel-surface text-on-bezel-surface border-2 border-bezel-border rounded-sm inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 transition-colors duration-key-press ease-key-press hover:border-cobalt-blue">
+            <span class="material-symbols-outlined text-title-md sm:text-headline-md shrink-0" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg" class="font-label text-body-md sm:text-label-lg whitespace-nowrap">품질 기준·계산</span>
+          </button>
+        </nav>
+
+        <!-- [헤더 1] 불량 진단 전용 헤더 영역 (컴팩트 검색창 배치) -->
+        <div id="header-diagnosis" class="flex flex-col gap-2.5 sm:gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-cobalt-blue text-headline-md shrink-0" aria-hidden="true">build_circle</span>
+              <h1 data-design-text-token="headline-md" class="font-headline text-title-md sm:text-headline-md text-on-control-bezel tracking-tight">
+                가공 현장 불량 진단 터미널
+              </h1>
+            </div>
+
+            <div class="flex flex-col gap-1 w-full sm:w-56">
+              <form id="term-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full">
+                <div class="relative flex-1 min-w-0">
+                  <span class="material-symbols-outlined text-on-bezel-surface text-[18px] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="term-search-input" type="search" aria-label="현장 용어 검색" placeholder="용어 검색 (바리, 열변형...)" class="w-full h-[38px] pl-8 pr-2.5 bg-bezel-surface text-on-bezel-surface placeholder:text-outline-strong border-2 border-bezel-border rounded-sm font-body text-body-sm focus:border-cobalt-blue focus:outline-none focus:ring-0">
+                </div>
+              </form>
+              <button id="mobile-search-jump-btn" type="button" hidden class="w-full px-2.5 py-1 bg-bezel-surface text-on-bezel-surface border border-cobalt-blue rounded-sm font-label text-label-sm flex items-center justify-between gap-2">
+                <span id="mobile-search-jump-text">검색 결과 확인</span>
+                <span class="text-cobalt-blue font-bold">용어 패널 ↓</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 하단 펑션 키 바: 가공 불량 유형 3개 -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="가공 불량 유형 선택" class="grid grid-cols-3 gap-1.5 sm:gap-2">
+              <button role="tab" type="button" data-defect-id="01" aria-selected="true" class="defect-tab min-h-[52px] sm:min-h-touch-target px-2.5 sm:px-4 py-2 sm:py-2.5 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded-sm flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press min-w-0">
+                <span data-design-text-token="body-md" class="font-mono text-label-sm sm:text-body-md tabular-nums">유형 01</span>
+                <span data-design-text-token="title-md" class="font-title text-body-md sm:text-title-md leading-tight">치수 오차</span>
+              </button>
+              <button role="tab" type="button" data-defect-id="02" aria-selected="false" class="defect-tab min-h-[52px] sm:min-h-touch-target px-2.5 sm:px-4 py-2 sm:py-2.5 bg-bezel-surface text-on-bezel-surface border-2 border-bezel-border rounded-sm flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press hover:border-cobalt-blue min-w-0">
+                <span data-design-text-token="body-md" class="font-mono text-label-sm sm:text-body-md tabular-nums">유형 02</span>
+                <span data-design-text-token="title-md" class="font-title text-body-md sm:text-title-md leading-tight">표면 불량</span>
+              </button>
+              <button role="tab" type="button" data-defect-id="03" aria-selected="false" class="defect-tab min-h-[52px] sm:min-h-touch-target px-2.5 sm:px-4 py-2 sm:py-2.5 bg-bezel-surface text-on-bezel-surface border-2 border-bezel-border rounded-sm flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press hover:border-cobalt-blue min-w-0">
+                <span data-design-text-token="body-md" class="font-mono text-label-sm sm:text-body-md tabular-nums">유형 03</span>
+                <span data-design-text-token="title-md" class="font-title text-body-md sm:text-title-md leading-tight">공구 파손과 마모</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- [헤더 2] 현장 용어 사전 전용 헤더 영역 -->
+        <div id="header-glossary" hidden class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-0.5 sm:pb-1">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-cobalt-blue text-headline-md sm:text-headline-lg shrink-0" aria-hidden="true">menu_book</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-title-md sm:text-headline-md text-on-control-bezel">
+              현장 용어 사전 &amp; 후배 눈높이 가이드
+            </h1>
+          </div>
+          <span id="dict-count-badge" data-design-text-token="body-md" class="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-bezel-surface text-on-bezel-surface border-2 border-bezel-border rounded-sm font-mono text-body-sm sm:text-body-md tabular-nums shrink-0">
+            총 8개 용어
+          </span>
+        </div>
+
+        <!-- [헤더 3] 용어 퀴즈 전용 헤더 영역 -->
+        <div id="header-quiz" hidden class="flex flex-col gap-2.5 sm:gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-cobalt-blue text-headline-md sm:text-headline-lg shrink-0" aria-hidden="true">school</span>
+              <h1 data-design-text-token="headline-md" class="font-headline text-title-md sm:text-headline-md text-on-control-bezel tracking-tight">
+                불량 유형별 핵심 요약 &amp; 현장 용어 퀴즈
+              </h1>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="quiz-score-badge" data-design-text-token="body-md" class="px-3 py-1.5 sm:py-2 bg-signal-green text-on-signal-green rounded-sm font-mono text-body-sm sm:text-body-md tabular-nums">
+                점수 0 / 5
+              </span>
+            </div>
+          </div>
+
+          <div role="tablist" aria-label="퀴즈 불량 유형 선택" class="grid grid-cols-3 gap-1.5 sm:gap-2">
+            <button type="button" data-quiz-defect="01" aria-selected="true" class="quiz-defect-tab min-h-[52px] sm:min-h-touch-target px-2.5 sm:px-4 py-2 sm:py-2.5 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded-sm flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press min-w-0">
+              <span data-design-text-token="body-md" class="font-mono text-label-sm sm:text-body-md tabular-nums">유형 01</span>
+              <span data-design-text-token="title-md" class="font-title text-body-md sm:text-title-md leading-tight">치수 오차</span>
+            </button>
+            <button type="button" data-quiz-defect="02" aria-selected="false" class="quiz-defect-tab min-h-[52px] sm:min-h-touch-target px-2.5 sm:px-4 py-2 sm:py-2.5 bg-bezel-surface text-on-bezel-surface border-2 border-bezel-border rounded-sm flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press hover:border-cobalt-blue min-w-0">
+              <span data-design-text-token="body-md" class="font-mono text-label-sm sm:text-body-md tabular-nums">유형 02</span>
+              <span data-design-text-token="title-md" class="font-title text-body-md sm:text-title-md leading-tight">표면 불량</span>
+            </button>
+            <button type="button" data-quiz-defect="03" aria-selected="false" class="quiz-defect-tab min-h-[52px] sm:min-h-touch-target px-2.5 sm:px-4 py-2 sm:py-2.5 bg-bezel-surface text-on-bezel-surface border-2 border-bezel-border rounded-sm flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press hover:border-cobalt-blue min-w-0">
+              <span data-design-text-token="body-md" class="font-mono text-label-sm sm:text-body-md tabular-nums">유형 03</span>
+              <span data-design-text-token="title-md" class="font-title text-body-md sm:text-title-md leading-tight">공구 파손과 마모</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- [헤더 4] 품질 기준 및 계산 자료 전용 헤더 -->
+        <div id="header-quality" hidden class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-0.5 sm:pb-1">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-cobalt-blue text-headline-md sm:text-headline-lg shrink-0" aria-hidden="true">analytics</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-title-md sm:text-headline-md text-on-control-bezel">정밀 절삭가공 품질 기준·계산 가이드</h1>
+          </div>
+          <span class="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-bezel-surface text-on-bezel-surface border-2 border-bezel-border rounded-sm font-mono text-body-sm sm:text-body-md shrink-0">학습용 참고 자료</span>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- [화면 1] 불량 진단 메인: 중앙 집중 단일 포커스 레이아웃 -->
+    <main id="view-diagnosis" class="flex-1 bg-surface text-on-surface">
+      <div class="diag-focus-wrap max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-5 flex flex-col gap-4">
+
+        <!-- 1. 먼저 확인할 3가지 + 원인 태그 -->
+        <section aria-label="먼저 확인할 3가지 및 원인 태그" class="bg-surface-container border-2 border-cobalt-blue rounded p-4 sm:p-panel-pad flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-outline pb-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="active-defect-code" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" data-design-text-token="mono-lg" class="inline-flex items-center px-2.5 py-0.5 bg-cobalt-tint text-on-cobalt-tint border-2 border-cobalt-blue rounded-sm font-mono text-mono-md tabular-nums">유형 01</span>
+              <h2 id="active-defect-title" data-design-text-token="headline-lg" class="font-headline text-headline-md sm:text-headline-lg text-on-surface">
+                치수 오차
+              </h2>
+            </div>
+            <span id="active-defect-tol" data-design-text-token="body-md" class="font-mono text-body-sm text-on-surface-muted tabular-nums">
+              기준: 도면·공정표준 확인
+            </span>
+          </div>
+
+          <p id="active-defect-summary" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            구멍 내경·외경 치수가 허용 범위를 벗어난 상태입니다.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-cobalt-blue">
+              먼저 확인할 3가지
+            </h3>
+            <span id="quick3-source-badge" hidden data-design-text-token="body-md" class="px-2.5 py-0.5 bg-surface-muted text-on-surface border-2 border-outline rounded-sm font-label text-body-sm"></span>
+          </div>
+
+          <ol id="quick3-list" class="grid grid-cols-1 md:grid-cols-3 gap-2">
+            <!-- Populated by script -->
+          </ol>
+
+          <!-- 원인 태그 바 -->
+          <div class="flex flex-col gap-1.5 pt-2 border-t-2 border-outline" aria-label="원인 키워드 태그">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="body-sm" class="font-label text-body-sm text-on-surface-muted">
+                원인 태그 (선택 시 해당 단계·관련 용어 자동 표시):
+              </span>
+            </div>
+            <div id="cause-tags-container" class="flex flex-wrap items-center gap-2">
+              <!-- Populated by script -->
+            </div>
+          </div>
+
+          <!-- 선택한 원인 태그 안내 배너 -->
+          <div id="cause-link-banner" hidden class="bg-cobalt-tint text-on-cobalt-tint border-2 border-cobalt-blue rounded-sm p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="cause-link-title" data-design-text-token="title-md" class="font-title text-body-md sm:text-title-md">선택한 원인: #열변형</span>
+                <span id="cause-link-source" hidden data-design-text-token="body-md" class="px-2 py-0.5 bg-surface-container text-on-surface border-2 border-cobalt-blue rounded-sm font-label text-body-sm"></span>
+              </div>
+              <p id="cause-link-desc" data-design-text-token="body-sm" class="font-body text-body-sm"></p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="jump-to-terms-btn" type="button" class="min-h-[40px] px-3 py-1.5 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded-sm font-label text-body-sm shrink-0">
+                관련 용어로 이동 ↓
+              </button>
+              <button id="clear-tag-filter-btn" type="button" class="min-h-[40px] px-3 py-1.5 bg-surface-container text-on-surface border-2 border-cobalt-blue rounded-sm font-label text-body-sm shrink-0">
+                해제
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 현재 단계 4단계 조치 영역 -->
+        <section aria-label="4단계 조치 순서" class="flex flex-col gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button type="button" data-step="0" aria-current="step" class="step-seq-btn min-h-[52px] sm:min-h-touch-target bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded px-3 py-2 flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press min-w-0">
+              <span data-design-text-token="body-md" class="font-mono text-body-sm tabular-nums">1단계</span>
+              <span data-design-text-token="label-lg" class="font-label text-body-md sm:text-label-lg leading-tight">즉시 정지·격리</span>
+            </button>
+            <button type="button" data-step="1" class="step-seq-btn min-h-[52px] sm:min-h-touch-target bg-surface-container text-on-surface border-2 border-outline rounded px-3 py-2 flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press hover:border-cobalt-blue min-w-0">
+              <span data-design-text-token="body-md" class="font-mono text-body-sm tabular-nums">2단계</span>
+              <span data-design-text-token="label-lg" class="font-label text-body-md sm:text-label-lg leading-tight">기준·현상 점검</span>
+            </button>
+            <button type="button" data-step="2" class="step-seq-btn min-h-[52px] sm:min-h-touch-target bg-surface-container text-on-surface border-2 border-outline rounded px-3 py-2 flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press hover:border-cobalt-blue min-w-0">
+              <span data-design-text-token="body-md" class="font-mono text-body-sm tabular-nums">3단계</span>
+              <span data-design-text-token="label-lg" class="font-label text-body-md sm:text-label-lg leading-tight">원인 분리·조치</span>
+            </button>
+            <button type="button" data-step="3" class="step-seq-btn min-h-[52px] sm:min-h-touch-target bg-surface-container text-on-surface border-2 border-outline rounded px-3 py-2 flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press hover:border-cobalt-blue min-w-0">
+              <span data-design-text-token="body-md" class="font-mono text-body-sm tabular-nums">4단계</span>
+              <span data-design-text-token="label-lg" class="font-label text-body-md sm:text-label-lg leading-tight">재점검·기록</span>
+            </button>
+          </div>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border-2 border-outline rounded p-4 sm:p-panel-pad flex flex-col gap-3.5">
+            <header class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-outline pb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="step-badge-num" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-cobalt-blue tabular-nums">1단계</span>
+                <h3 id="step-detail-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">즉시 정지 / 불량품 격리</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="step-source-badge" hidden data-design-text-token="body-md" class="px-2.5 py-0.5 bg-surface-muted text-on-surface border-2 border-outline rounded-sm font-label text-body-sm"></span>
+                <span id="step-status-pill" data-design-text-token="body-md" class="px-3 py-0.5 bg-cobalt-tint text-on-cobalt-tint border-2 border-cobalt-blue rounded-sm font-label text-body-sm">
+                  진행 중
+                </span>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-2" id="step-checklist">
+              <!-- Populated by script -->
+            </div>
+
+            <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="bg-safety-amber-bg text-on-safety-amber-bg border-2 border-safety-amber rounded p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-safety-amber text-headline-md shrink-0" aria-hidden="true">warning</span>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-body-md sm:text-title-md text-on-safety-amber-bg">안전·실수 방지 주의</span>
+                <p id="step-caution-text" data-design-text-token="body-md" class="font-body text-body-md text-on-safety-amber-bg"></p>
+              </div>
+            </div>
+
+            <footer>
+              <button id="complete-step-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-touch-target px-5 sm:px-6 py-3 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-key-press ease-key-press hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-blue">
+                <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">check_circle</span>
+                <span id="complete-step-btn-label" data-design-text-token="label-lg">현재 단계 완료 체크 &amp; 다음 단계 이동</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- 3. 진행률 · 조치 요약 복사 · A4 보기 · 부가 영역 토글 버튼 -->
+        <section aria-label="진행률 및 보조 패널 제어" class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-3">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-design-text-token="body-md" class="font-label text-body-md text-on-surface tabular-nums">점검 진행률</span>
+              <div class="flex items-center gap-2">
+                <span id="progress-text" data-design-text-token="body-md" class="font-mono text-body-md text-cobalt-blue tabular-nums">0 / 4 완료 (0%)</span>
+                <button id="reset-progress-btn" type="button" class="min-h-[36px] px-2.5 py-1 bg-surface text-on-surface border-2 border-outline-strong rounded-sm font-label text-body-sm inline-flex items-center gap-1 transition-colors duration-key-press ease-key-press hover:border-error hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-blue">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
+                  <span>초기화</span>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5" id="progress-segments" aria-hidden="true">
+              <div class="h-2.5 bg-surface-muted border border-outline rounded-none"></div>
+              <div class="h-2.5 bg-surface-muted border border-outline rounded-none"></div>
+              <div class="h-2.5 bg-surface-muted border border-outline rounded-none"></div>
+              <div class="h-2.5 bg-surface-muted border border-outline rounded-none"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="copy-report-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full min-h-[48px] px-4 py-2.5 bg-surface-container text-on-surface-container border-2 border-outline-strong rounded font-label text-body-md sm:text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-key-press ease-key-press hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-blue">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">content_copy</span>
+              <span id="copy-report-label" data-design-text-token="label-lg">조치 요약 복사</span>
+            </button>
+
+            <button id="open-a4-btn" type="button" class="w-full min-h-[48px] px-4 py-2.5 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded font-label text-body-md sm:text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-key-press ease-key-press hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-blue">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">A4 한 장 확인 순서 보기</span>
+            </button>
+          </div>
+
+          <!-- 부가 영역 펼치기/접기 버튼 (기본 접힘) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t-2 border-outline">
+            <button id="toggle-cases-btn" type="button" aria-expanded="false" aria-controls="cases-panel" class="w-full min-h-[46px] px-4 py-2 bg-surface text-on-surface border-2 border-outline rounded font-label text-body-md inline-flex items-center justify-between gap-2 transition-colors duration-key-press ease-key-press hover:border-cobalt-blue">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-cobalt-blue text-title-md" aria-hidden="true">assignment</span>
+                <span id="toggle-cases-label">가상 사례 보기</span>
+              </span>
+              <span id="toggle-cases-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+
+            <button id="toggle-terms-btn" type="button" aria-expanded="false" aria-controls="terminology-panel" class="w-full min-h-[46px] px-4 py-2 bg-surface text-on-surface border-2 border-outline rounded font-label text-body-md inline-flex items-center justify-between gap-2 transition-colors duration-key-press ease-key-press hover:border-cobalt-blue">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-cobalt-blue text-title-md" aria-hidden="true">menu_book</span>
+                <span id="toggle-terms-label">관련 현장 용어 보기</span>
+              </span>
+              <span id="toggle-terms-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- A4 한 장 요약 인라인 시트 모달 -->
+        <div id="a4-sheet-modal" hidden role="dialog" aria-modal="true" aria-labelledby="a4-sheet-title" class="bg-surface-container border-2 border-control-bezel rounded p-4 sm:p-panel-pad flex flex-col gap-4 scroll-mt-4">
+          <header class="bg-control-bezel text-on-control-bezel p-4 rounded-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="body-md" class="font-mono text-body-sm text-on-bezel-surface">A4 1페이지 현장 확인표</span>
+              <h3 id="a4-sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-control-bezel">
+                치수 오차 — 확인 순서 요약
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="print-a4-btn" type="button" class="min-h-[44px] px-4 py-2 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded-sm font-label text-body-md inline-flex items-center gap-1.5 hover:opacity-90">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+                <span data-design-text-token="label-lg">인쇄</span>
+              </button>
+              <button id="close-a4-btn" type="button" class="min-h-[44px] px-4 py-2 bg-bezel-surface text-on-bezel-surface border-2 border-bezel-border rounded-sm font-label text-body-md inline-flex items-center gap-1.5 hover:border-cobalt-blue">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                <span data-design-text-token="label-lg">닫기</span>
+              </button>
+            </div>
+          </header>
+
+          <div id="a4-sheet-body" class="flex flex-col gap-3">
+            <!-- Populated by script -->
+          </div>
+
+          <div class="bg-safety-amber-bg text-on-safety-amber-bg border-2 border-safety-amber rounded-sm p-3.5 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-safety-amber text-headline-md shrink-0" aria-hidden="true">gpp_maybe</span>
+            <p data-design-text-token="body-md" class="font-label text-body-md text-on-safety-amber-bg">
+              참고용 기준입니다. 최종 판단은 작업표준서와 선임자·담당자를 따르세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- [부가 1] 교육용 가상 사례 섹션 (기본 접힘 hidden) -->
+        <section id="cases-panel" aria-label="교육용 가상 사례" hidden class="bg-surface-container border-2 border-outline rounded p-4 sm:p-panel-pad flex flex-col gap-3 scroll-mt-4">
+          <header class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-outline pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-cobalt-blue text-headline-md shrink-0" aria-hidden="true">assignment</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                교육용 가상 사례
+              </h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="case-count-badge" data-design-text-token="body-md" class="px-2.5 py-0.5 bg-cobalt-tint text-on-cobalt-tint border-2 border-cobalt-blue rounded-sm font-mono text-body-sm tabular-nums">
+                가상 사례 2건
+              </span>
+              <button id="collapse-cases-btn" type="button" class="px-2.5 py-1 bg-surface text-on-surface border-2 border-outline rounded-sm font-label text-body-sm hover:border-cobalt-blue">
+                접기
+              </button>
+            </div>
+          </header>
+
+          <div id="case-log-list" class="flex flex-col gap-3">
+            <!-- Populated by script -->
+          </div>
+        </section>
+
+        <!-- [부가 2] 관련 현장 용어 패널 (기본 접힘 hidden, 태그 선택 또는 검색 결과 시 자동 펼침) -->
+        <section id="terminology-panel" aria-label="관련 현장 용어 사전" hidden class="bg-surface-container border-2 border-outline rounded p-4 sm:p-panel-pad flex flex-col gap-3 scroll-mt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-outline pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-cobalt-blue text-headline-md shrink-0" aria-hidden="true">menu_book</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                관련 현장 용어
+              </h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="term-count-badge" data-design-text-token="body-md" class="px-2.5 py-0.5 bg-surface-muted text-on-surface border-2 border-outline rounded-sm font-mono text-body-sm tabular-nums">
+                총 8개 용어
+              </span>
+              <button id="collapse-terms-btn" type="button" class="px-2.5 py-1 bg-surface text-on-surface border-2 border-outline rounded-sm font-label text-body-sm hover:border-cobalt-blue">
+                접기
+              </button>
+            </div>
+          </div>
+
+          <div id="terminology-list" class="flex flex-col gap-3">
+            <!-- Populated by script -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- [화면 2] 현장 용어 사전 메인 -->
+    <main id="view-glossary" hidden class="flex-1 bg-surface text-on-surface">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-5 flex flex-col gap-4 sm:gap-5">
+
+        <section aria-label="용어 검색 및 분류" class="bg-surface-container border-2 border-outline rounded p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center gap-3">
+          <form id="dict-search-form" role="search" class="flex-1 min-w-0">
+            <div class="relative">
+              <span class="material-symbols-outlined text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="dict-search-input" type="search" aria-label="도면 용어 또는 현장 용어 검색" placeholder="도면·현장·영문 용어 검색 (예: 바리, 후레, 공차, 열변형)" class="w-full min-h-[48px] sm:min-h-touch-target pl-11 pr-4 bg-surface text-on-surface placeholder:text-on-surface-muted border-2 border-outline rounded-sm font-body text-body-md sm:text-body-lg focus:border-cobalt-blue focus:outline-none focus:ring-0">
+            </div>
+          </form>
+
+          <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="용어 분류 필터">
+            <button type="button" data-cat="all" aria-pressed="true" class="dict-cat-btn min-h-[48px] sm:min-h-touch-target px-2.5 sm:px-5 py-2 sm:py-2.5 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded-sm font-label text-body-md sm:text-label-lg text-center">
+              <span data-design-text-token="label-lg">전체</span>
+            </button>
+            <button type="button" data-cat="dim" aria-pressed="false" class="dict-cat-btn min-h-[48px] sm:min-h-touch-target px-2.5 sm:px-5 py-2 sm:py-2.5 bg-surface text-on-surface border-2 border-outline rounded-sm font-label text-body-md sm:text-label-lg text-center hover:border-cobalt-blue">
+              <span data-design-text-token="label-lg">치수·공차</span>
+            </button>
+            <button type="button" data-cat="surface" aria-pressed="false" class="dict-cat-btn min-h-[48px] sm:min-h-touch-target px-2.5 sm:px-5 py-2 sm:py-2.5 bg-surface text-on-surface border-2 border-outline rounded-sm font-label text-body-md sm:text-label-lg text-center hover:border-cobalt-blue">
+              <span data-design-text-token="label-lg">표면·공구</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="bg-safety-amber-bg text-on-safety-amber-bg border-2 border-safety-amber rounded p-3.5 sm:p-4 flex items-start gap-3">
+          <span class="material-symbols-outlined text-safety-amber text-headline-md shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-safety-amber-bg">
+            현장 말·도면 말·영문 표기 모두 검색됩니다. 교재에 없는 현장어는 실습 교사나 선임자에게 확인하세요.
+          </p>
+        </div>
+
+        <section aria-label="현장 용어 목록" id="dict-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by script -->
+        </section>
+
+      </div>
+    </main>
+
+    <!-- [화면 3] 용어 퀴즈 메인 -->
+    <main id="view-quiz" hidden class="flex-1 bg-surface text-on-surface">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+
+        <section aria-label="불량 유형별 핵심 요약 카드" class="lg:col-span-7 flex flex-col gap-4 min-w-0">
+          <article class="bg-surface-container border-2 border-outline rounded p-4 sm:p-panel-pad flex flex-col gap-4">
+            <header class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-outline pb-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span id="learn-proc-code" data-design-text-token="mono-lg" class="px-3 py-1 bg-cobalt-tint text-on-cobalt-tint border-2 border-cobalt-blue rounded-sm font-mono text-mono-md sm:text-mono-lg tabular-nums">유형 01</span>
+                <h2 id="learn-proc-title" data-design-text-token="headline-lg" class="font-headline text-headline-md sm:text-headline-lg text-on-surface">
+                  치수 오차 핵심 요약
+                </h2>
+              </div>
+              <span data-design-text-token="body-md" class="font-label text-body-md text-on-surface-muted">핵심 요약</span>
+            </header>
+
+            <p id="learn-proc-desc" data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-on-surface"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-surface p-3.5 border-2 border-outline rounded-sm flex flex-col gap-1">
+                <span data-design-text-token="body-md" class="font-label text-body-md text-on-surface-muted">도면 용어</span>
+                <h3 id="learn-official" data-design-text-token="title-md" class="font-title text-title-md text-on-surface"></h3>
+              </div>
+              <div class="bg-cobalt-tint p-3.5 border-2 border-cobalt-blue rounded-sm flex flex-col gap-1">
+                <span data-design-text-token="body-md" class="font-label text-body-md text-on-cobalt-tint">현장 용어</span>
+                <p id="learn-slang" data-design-text-token="title-md" class="font-title text-title-md text-on-cobalt-tint"></p>
+              </div>
+            </div>
+
+            <div id="learn-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="bg-surface p-3 border-2 border-outline rounded-sm flex flex-col gap-0.5">
+                <span data-design-text-token="body-md" class="font-label text-body-md text-on-surface-muted">주요 불량</span>
+                <span id="learn-kpi-1" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface"></span>
+              </div>
+              <div class="bg-surface p-3 border-2 border-outline rounded-sm flex flex-col gap-0.5">
+                <span data-design-text-token="body-md" class="font-label text-body-md text-on-surface-muted">핵심 점검구</span>
+                <span id="learn-kpi-2" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface"></span>
+              </div>
+              <div id="learn-kpi-3-box" hidden class="bg-surface p-3 border-2 border-outline rounded-sm flex flex-col gap-0.5">
+                <span data-design-text-token="body-md" class="font-label text-body-md text-on-surface-muted">권장 목표</span>
+                <span id="learn-kpi-3" data-design-text-token="body-md" class="inline-block px-2 py-0.5 bg-signal-green-tint text-on-signal-green-tint rounded-sm font-mono text-body-md tabular-nums"></span>
+              </div>
+            </div>
+
+            <div class="bg-safety-amber-bg text-on-safety-amber-bg border-2 border-safety-amber rounded p-4 flex items-start gap-3">
+              <span class="material-symbols-outlined text-safety-amber text-headline-md shrink-0" aria-hidden="true">lightbulb</span>
+              <div class="flex flex-col gap-1 min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md">1분 현장 메모</span>
+                <p id="learn-tip" data-design-text-token="body-md" class="font-body text-body-md"></p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section aria-label="현장 용어 실전 퀴즈" class="lg:col-span-5 flex flex-col gap-4 min-w-0">
+          <article class="bg-surface-container border-2 border-outline rounded p-4 sm:p-panel-pad flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2 border-b-2 border-outline pb-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-cobalt-blue text-headline-md shrink-0" aria-hidden="true">quiz</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">현장 용어 실전 퀴즈</h2>
+              </div>
+              <span id="quiz-q-num" data-design-text-token="body-md" class="font-mono text-body-md text-cobalt-blue tabular-nums shrink-0">문제 1 / 5</span>
+            </header>
+
+            <div id="quiz-active-panel" class="flex flex-col gap-4">
+              <p id="quiz-question" data-design-text-token="title-md" class="font-title text-title-md text-on-surface"></p>
+
+              <div id="quiz-options" class="flex flex-col gap-2">
+                <!-- Populated by JS -->
+              </div>
+
+              <div id="quiz-feedback" hidden class="border-2 rounded p-4 flex flex-col gap-2">
+                <span id="quiz-feedback-title" data-design-text-token="title-md" class="font-title text-title-md"></span>
+                <p id="quiz-feedback-desc" data-design-text-token="body-md" class="font-body text-body-md"></p>
+                <div class="pt-0.5">
+                  <span id="quiz-feedback-source" hidden data-design-text-token="body-md" class="inline-block px-2.5 py-0.5 bg-surface-muted text-on-surface border-2 border-outline rounded-sm font-label text-body-md"></span>
+                </div>
+              </div>
+
+              <footer class="pt-1">
+                <button id="next-quiz-btn" type="button" disabled class="w-full min-h-touch-target px-5 py-3 bg-surface-muted text-on-surface-muted border-2 border-outline rounded font-label text-label-lg inline-flex items-center justify-center gap-2 cursor-not-allowed">
+                  <span id="next-quiz-btn-label" data-design-text-token="label-lg">다음 퀴즈 문제 이동</span>
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </div>
+
+            <div id="quiz-result-panel" hidden class="flex flex-col gap-4 py-2">
+              <div class="bg-cobalt-tint text-on-cobalt-tint border-2 border-cobalt-blue rounded p-5 flex flex-col items-center text-center gap-2">
+                <span class="material-symbols-outlined text-cobalt-blue text-headline-lg" aria-hidden="true">emoji_events</span>
+                <h3 id="quiz-result-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">5문제 중 0문제 정답</h3>
+                <p id="quiz-result-desc" data-design-text-token="body-md" class="font-body text-body-md"></p>
+              </div>
+              <button id="retry-quiz-btn" type="button" class="w-full min-h-touch-target px-5 py-3 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded font-label text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-90">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg">다시 풀기</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- [화면 4] 품질 기준 및 계산 가이드 -->
+    <main id="view-quality" hidden class="flex-1 bg-surface text-on-surface">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-5 flex flex-col gap-4 sm:gap-5">
+        <section class="bg-cobalt-tint text-on-cobalt-tint border-2 border-cobalt-blue rounded p-4 flex flex-col gap-1.5">
+          <h2 class="font-headline text-headline-md">자료 적용 원칙</h2>
+          <p class="font-body text-body-md">원리 이해용 학습 자료입니다. 합격 기준과 계수는 도면·사내 작업표준·설비 매뉴얼을 따르며, 이 설명만으로 CNC 조건이나 보정값을 임의 변경하지 마세요.</p>
+        </section>
+
+        <section class="flex flex-col gap-3">
+          <header class="flex items-center gap-2 border-b-2 border-outline pb-2">
+            <span class="material-symbols-outlined text-cobalt-blue shrink-0" aria-hidden="true">science</span>
+            <h2 class="font-headline text-headline-md sm:text-headline-lg">불량 발생 원리</h2>
+          </header>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md">재생 채터 진동</h3>
+              <p class="font-body text-body-md">동적 강성·회전 조건·고유진동이 맞물리며 이전 회전 파형이 칩 두께와 절삭력을 흔들어 자려진동이 이어집니다.</p>
+              <p class="text-body-sm text-on-surface-muted">단서: 주기적 물결 자국, 떨림음, 인선 치핑</p>
+            </article>
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md">표면 거칠기 불량</h3>
+              <p class="font-body text-body-md">이송 자국, 구성인선 용착·탈락, 작은 미절삭 칩 두께에서의 문지름(플라우잉), 여면 마모가 표면 조도를 떨어뜨립니다.</p>
+              <p class="text-body-sm text-on-surface-muted">단서: 일정 이송 자국, 뜯김, 긁힘, 날 끝 용착</p>
+            </article>
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md">치수 오차·열 변형</h3>
+              <p class="font-body text-body-md">절삭력에 의한 탄성 변형과 절삭열에 따른 열팽창·냉각 수축이 치수를 바꿉니다. 소재 온도와 측정 기준을 함께 확인하세요.</p>
+              <p class="text-body-sm text-on-surface-muted">단서: 냉각 전·후 측정값 차이, 가공 중 치수 변동</p>
+            </article>
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md">공구 마모·파손</h3>
+              <p class="font-body text-body-md">연마성 여면 마모, 고온 확산 크레이터 마모, 절삭 깊이 경계 노치 마모, 단속 절삭 열균열이 마모·파손을 유발합니다.</p>
+              <p class="text-body-sm text-on-surface-muted">단서: 마모 흔적, 인선 치핑, 부하 급변, 이상음</p>
+            </article>
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-1.5 lg:col-span-2">
+              <h3 class="font-title text-title-md">버(Burr) 발생</h3>
+              <p class="font-body text-body-md">출구 모서리 이탈 시 전단되지 않고 소성 변형된 금속 돌출부입니다. 소재·공구 형상·절삭 조건·모서리 형상의 영향을 받습니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-3">
+          <header class="flex items-center gap-2 border-b-2 border-outline pb-2">
+            <span class="material-symbols-outlined text-cobalt-blue shrink-0" aria-hidden="true">functions</span>
+            <h2 class="font-headline text-headline-md sm:text-headline-lg">정밀 절삭가공 계산식</h2>
+          </header>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-2 min-w-0">
+              <h3 class="font-title text-title-md">1. 킨즐(Kienzle) 주절삭력 모델</h3>
+              <div class="bg-surface-muted rounded p-3 font-mono text-center text-base sm:text-lg overflow-x-auto">F<sub>c</sub> = k<sub>c1.1</sub> · b · h<sup>1−m<sub>c</sub></sup></div>
+              <ul class="list-disc pl-5 font-body text-body-md">
+                <li>F<sub>c</sub>: 주절삭력 (N)</li><li>k<sub>c1.1</sub>: 기준 비절삭저항 (N/mm²)</li><li>b: 변형 미절삭 칩 폭 (mm)</li><li>h: 변형 미절삭 칩 두께 (mm)</li><li>m<sub>c</sub>: 비절삭저항 변화 지수</li>
+              </ul>
+              <p class="text-body-sm text-on-surface-muted">계수는 소재·조건별 상이하며, 검증 원자료가 없는 재질별 숫자 범위는 생략했습니다.</p>
+            </article>
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-2 min-w-0">
+              <h3 class="font-title text-title-md">2. 선열팽창에 따른 치수 변화</h3>
+              <div class="bg-surface-muted rounded p-3 font-mono text-center text-base sm:text-lg overflow-x-auto">ΔL = α · L<sub>0</sub> · ΔT</div>
+              <ul class="list-disc pl-5 font-body text-body-md">
+                <li>ΔL: 길이 변화량</li><li>α: 선팽창계수</li><li>L<sub>0</sub>: 기준 길이</li><li>ΔT: 온도 변화량</li>
+              </ul>
+              <p class="font-body text-body-md">온도 변화·기준 길이가 클수록 열팽창량이 커집니다. 검증된 소재 물성과 측정 온도를 적용하세요.</p>
+            </article>
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-2 min-w-0">
+              <h3 class="font-title text-title-md">3. 선삭의 이론 표면 거칠기 근사식</h3>
+              <div class="bg-surface-muted rounded p-3 font-mono text-center text-base sm:text-lg overflow-x-auto">R<sub>z</sub> ≈ f² / (8r<sub>ε</sub>)</div>
+              <div class="bg-surface-muted rounded p-3 font-mono text-center text-base sm:text-lg overflow-x-auto">R<sub>a</sub> ≈ f² / (32r<sub>ε</sub>)</div>
+              <ul class="list-disc pl-5 font-body text-body-md">
+                <li>R<sub>z</sub>: 이론 최대 높이 거칠기 근사값</li><li>R<sub>a</sub>: 산술 평균 거칠기 근사값</li><li>f: 회전당 이송량</li><li>r<sub>ε</sub>: 공구 코너 반지름</li>
+              </ul>
+              <p class="text-body-sm text-on-surface-muted">이상적 절삭 자국 기준 기하 근사식입니다. 진동·마모·뜯김을 반영하지 않으므로 실측값을 대체하지 않습니다.</p>
+            </article>
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-2 min-w-0">
+              <h3 class="font-title text-title-md">4. 테일러(Taylor) 공구 수명식</h3>
+              <div class="bg-surface-muted rounded p-3 font-mono text-center text-base sm:text-lg overflow-x-auto">V · T<sup>n</sup> = C</div>
+              <ul class="list-disc pl-5 font-body text-body-md">
+                <li>V: 절삭 속도</li><li>T: 공구 수명</li><li>n: 조합 지수</li><li>C: 시험 조건 상수</li>
+              </ul>
+              <p class="font-body text-body-md">동일 공구·소재·시험 조건에서의 속도와 수명 관계입니다. 해당 조건의 수명 시험 자료가 필요합니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-3">
+          <header class="flex items-center gap-2 border-b-2 border-outline pb-2">
+            <span class="material-symbols-outlined text-cobalt-blue shrink-0" aria-hidden="true">fact_check</span>
+            <h2 class="font-headline text-headline-md sm:text-headline-lg">공정 단계별 품질 점검</h2>
+          </header>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-2"><h3 class="font-title text-title-md">작업 전</h3><ul class="list-disc pl-5 font-body text-body-md"><li>도면 치수·공차·표면 요구 확인</li><li>측정기 영점·교정 확인</li><li>공구 사양·체결 상태 확인</li><li>척·바이스·지그 기준면·고정 확인</li><li>윤활·냉각·설비 상태 확인</li></ul></article>
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-2"><h3 class="font-title text-title-md">작업 중</h3><ul class="list-disc pl-5 font-body text-body-md"><li>이상음·진동·부하 변화 관찰</li><li>여면·경사면 마모 확인</li><li>칩 배출·절삭유 공급 확인</li><li>치수·소재 온도 추이 확인</li><li>이상 시 정지·격리 후 원인 확인</li></ul></article>
+            <article class="bg-surface-container border-2 border-outline rounded p-4 flex flex-col gap-2"><h3 class="font-title text-title-md">작업 후</h3><ul class="list-disc pl-5 font-body text-body-md"><li>도면 기준 치수·형상 확인</li><li>요구 기준 표면 거칠기 확인</li><li>모서리 버·가공면 손상 확인</li><li>공구 상태·교체 이력 기록</li><li>측정 결과·이상 조치 기록</li></ul></article>
+          </div>
+        </section>
+
+        <section class="bg-safety-amber-bg text-on-safety-amber-bg border-2 border-safety-amber rounded p-4 flex flex-col gap-2">
+          <h2 class="font-title text-title-md">적용 시 주의사항</h2>
+          <ul class="list-disc pl-5 font-body text-body-md">
+            <li>도면과 고객 요구사항이 일반 예시보다 우선합니다.</li>
+            <li>온도·부하·윤활·마모 한계는 제조사 매뉴얼과 사내 표준을 따릅니다.</li>
+            <li>공구 파손·칩 제거 시 설비 안전 정지 및 복구 절차를 지키고, 임의 수동 축 이동이나 회전부 접근을 하지 마세요.</li>
+            <li>학습용 참고자료이며 공정표준이나 검사성적서를 대신하지 않습니다.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const DEFECTS = {
+        "01": {
+          code: "유형 01",
+          title: "치수 오차",
+          tol: "기준: 도면·공정표준 확인",
+          quick3Source: "",
+          quick3: [
+            "1. 바이스·척 칩 끼임 및 소재 들뜸 육안 확인",
+            "2. 소재 온도 영향 고려, 영점 확인 후 재측정",
+            "3. 원인·기준 확인 후 승인 절차로 보정"
+          ],
+          summary: "내경·외경 치수가 허용 범위를 벗어나 조립·합격 기준에서 이탈한 상태입니다.",
+          tags: [
+            { label: "#열변형", stepIdx: 1, source: "", note: "2단계에서 소재 온도·주축 예열을 점검하세요." },
+            { label: "#공구편향", stepIdx: 2, source: "", note: "3단계에서 공구 돌출 길이를 줄여 휨을 잡으세요." },
+            { label: "#백래시", stepIdx: 2, source: "", note: "3단계에서 이송 방향 전환 유격을 확인하세요." },
+            { label: "#오프셋보정", stepIdx: 2, source: "", note: "3단계에서 측정·원인 확인 후 승인 절차로 보정하세요." }
+          ],
+          steps: [
+            {
+              title: "즉시 정지 / 불량품 격리",
+              source: "",
+              checks: [
+                "정지 후 주축 완전 정지 확인",
+                "직전 시편 측정 및 불량품 별도 격리",
+                "소재 고정 풀림·바이스 칩 끼임 육안 확인"
+              ],
+              caution: "일시 정지 중 원인 확인 없이 보정값을 수정하면 좌표가 틀어질 수 있습니다. 완전 정지 후 원점부터 확인하세요."
+            },
+            {
+              title: "기준면 / 현상 점검",
+              source: "",
+              checks: [
+                "정지 후 승인 도구로 기준면·지그 안착면 칩 제거",
+                "영점 재확인 후 내경·외경 2방향 교차 측정",
+                "주축 예열 상태 및 절삭유 분사 위치·온도 확인"
+              ],
+              caution: "열이 남은 소재는 열팽창으로 크게 나옵니다. 식힌 뒤 측정하세요."
+            },
+            {
+              title: "원인 분리 / 보정 조치",
+              source: "",
+              checks: [
+                "측정값·도면·마모 대조 후 승인 절차로 보정",
+                "공구 돌출이 길면 홀더를 짧게 재체결해 강성 확보",
+                "방향 전환 시 치수 편차가 나면 백래시 점검"
+              ],
+              caution: "오차 전체를 임의로 한 번에 보정하면 과절삭 위험이 있습니다. 원인과 보정 방향 확인 후 승인 절차를 따르세요."
+            },
+            {
+              title: "재점검 / 초물 기록",
+              source: "",
+              checks: [
+                "보정 후 첫 시편 1개 단독 가공 및 전수 치수 확인",
+                "불량 유형·보정량·공구 상태 작업 기록지 작성",
+                "공정 안정화는 작업표준서 초품·순회검사 주기로 확인"
+              ],
+              caution: "초품 1개만으로 연속 운전을 단정하지 말고 작업표준서 기준을 따르세요."
+            }
+          ]
+        },
+        "02": {
+          code: "유형 02",
+          title: "표면 불량",
+          tol: "기준: 도면 표면 거칠기 확인",
+          quick3Source: "",
+          quick3: [
+            "1. 공구 날 끝 칩 용착(구성인선) 육안 확인",
+            "2. 절삭유 노즐 각도가 날 끝 정중앙을 향하는지 확인",
+            "3. 떨림음 발생 시 안전 정지 후 돌출·체결·조건 점검"
+          ],
+          summary: "물결 무늬·뜯김·긁힘으로 표면 거칠기 기준을 미충족한 상태입니다.",
+          tags: [
+            { label: "#채터링", stepIdx: 1, source: "", note: "2단계에서 진동음과 회전수·이송 조건을 점검하세요." },
+            { label: "#구성인선", stepIdx: 2, source: "", note: "3단계에서 날 끝 칩 붙음 확인 후 인서트를 교체하세요." },
+            { label: "#버(바리)", stepIdx: 2, source: "", note: "3단계에서 모따기 깊이와 절삭유 분사를 조정하세요." },
+            { label: "#절삭유", stepIdx: 2, source: "", note: "3단계에서 절삭유 노즐 각도와 농도를 확인하세요." }
+          ],
+          steps: [
+            {
+              title: "즉시 정지 / 가공면 격리",
+              source: "",
+              checks: [
+                "날카로운 진동음(끼익 소리) 시 이송 감속 후 정지",
+                "표면 불량 시편 별도 트레이 격리",
+                "공구 날 끝 구성인선 확대경 확인"
+              ],
+              caution: "사포·줄로 임의 문지르면 평탄도와 치수가 망가집니다. 원인 확인 후 재가공 여부를 정하세요."
+            },
+            {
+              title: "절삭 조건 / 진동 점검",
+              source: "",
+              checks: [
+                "회전수·이송이 권장 조건 및 공정표준에 맞는지 확인",
+                "마무리 여유량이 도면·공정 조건에 맞는지 점검",
+                "돌출부 지지 상태 및 체결 토크 확인"
+              ],
+              caution: "떨림 시 회전수만 낮추면 부하가 늘어 뜯김이 심해질 수 있습니다. 이송과 회전수를 함께 조율하세요."
+            },
+            {
+              title: "공구 교체 / 조건 최적화",
+              source: "",
+              checks: [
+                "날 끝 마모·용착 시 코팅 인서트 교체",
+                "절삭유 노즐을 날 끝 접촉부 정중앙으로 재조준",
+                "떨림 회피를 위해 설비·공구 확인 후 승인 절차로 조건 검토"
+              ],
+              caution: "절삭유 농도가 묽으면 윤활 부족으로 표면이 뜯깁니다. 절삭유 상태도 확인하세요."
+            },
+            {
+              title: "조도 측정 / 기록",
+              source: "",
+              checks: [
+                "표면 거칠기 측정 위치·판정 기준은 도면·검사기준서 확인",
+                "교체 날 번호 및 조정 조건 기록",
+                "작업표준서 초품·순회검사 주기로 상태 확인"
+              ],
+              caution: "칩이 재절삭되면 스크래치가 남습니다. 칩 제거 상태를 확인하고 마무리하세요."
+            }
+          ]
+        },
+        "03": {
+          code: "유형 03",
+          title: "공구 파손과 마모",
+          tol: "기준: 제조사·사내 기준 확인",
+          quick3Source: "",
+          quick3: [
+            "1. 파손 시 설비 안전 정지 및 복구 절차 확인",
+            "2. 완전 정지 후 승인 도구·절차로 칩 막힘 확인",
+            "3. 새 공구 장착 전 홀더·척 접촉면 및 런아웃 점검"
+          ],
+          summary: "주축 부하 급상승·이상음과 함께 공구가 부러지거나 급격히 마모된 상태입니다.",
+          tags: [
+            { label: "#주축부하", stepIdx: 0, source: "", note: "1단계에서 안전 정지 후 제조사·현장 복구 절차를 확인하세요." },
+            { label: "#칩배출", stepIdx: 2, source: "", note: "3단계에서 펙 사이클 깊이를 줄이세요." },
+            { label: "#공구수명", stepIdx: 1, source: "", note: "2단계에서 수명 초과 및 홀더 흔들림을 점검하세요." },
+            { label: "#공구편향", stepIdx: 1, source: "", note: "2단계에서 척 흔들림(런아웃)을 게이지로 측정하세요." }
+          ],
+          steps: [
+            {
+              title: "즉시 정지 / 잔존 칩 제거",
+              source: "",
+              checks: [
+                "부하 급상승·파단음 발생 시 즉시 안전 정지",
+                "소재 구멍 내 부러진 드릴·탭 조각 잔류 확인",
+                "파손 파편 회수 및 주축·공구함 잔류물 제거"
+              ],
+              caution: "파손 후 임의 원점 복귀나 수동 축 이동을 하지 마세요. 안전 상태 전환 후 제조사·현장 규정에 따라 복구하세요."
+            },
+            {
+              title: "파손 원인 / 홀더 점검",
+              source: "",
+              checks: [
+                "척 내경·홀더 테이퍼 이물질 제거 후 런아웃 측정",
+                "전 공정 잔여 가공량 과다 여부 확인",
+                "공구 교체 주기 초과 및 칩 홈 막힘 점검"
+              ],
+              caution: "흔들림을 잡지 않고 새 공구만 끼우면 한쪽 날 부하로 재파손됩니다."
+            },
+            {
+              title: "공구 세팅 / 경로 복구",
+              source: "",
+              checks: [
+                "새 공구 장착 후 길이·직경 보정값 측정·입력",
+                "깊은 홀은 제조사 권장 펙 조건 및 칩 배출 확인",
+                "파손 시점 가공품 별도 확인 후 새 소재 세팅"
+              ],
+              caution: "중간 재시작 시 절삭유 켜기·공구 보정 누락 여부를 꼭 확인하세요."
+            },
+            {
+              title: "부하 모니터링 / 기록",
+              source: "",
+              checks: [
+                "시험 가공은 승인된 저속·안전 절차 및 감독하에 수행",
+                "정상 부하 확인 후 원래 이송 속도로 복귀",
+                "파손 원인과 예방 교체 주기 기록"
+              ],
+              caution: "파손 직후 첫 가공에서는 자리를 비우지 말고 소리와 부하 게이지를 끝까지 확인하세요."
+            }
+          ]
+        }
+      };
+
+      const TERMS = [
+        {
+          id: "T-01",
+          cat: "dim",
+          tags: ["#공구편향", "#백래시"],
+          aliases: ["런아웃", "runout", "센터 빠짐", "후레", "편심", "흔들림"],
+          source: "",
+          official: "런아웃 (회전 흔들림)",
+          slang: "후레 / 흔들림 / 편심",
+          analogy: "회전하는 공작물·공구를 게이지로 잴 때 한 바퀴 동안 지시값이 변하는 상태입니다.",
+          tip: "척·홀더 이물질·체결과 공구·소재 회전 흔들림을 각각 확인하세요."
+        },
+        {
+          id: "T-02",
+          cat: "surface",
+          tags: ["#버(바리)"],
+          aliases: ["바리", "버", "burr", "거스러미", "미세 돌기"],
+          source: "",
+          official: "버 / 미세 돌기",
+          slang: "바리 / 거스러미",
+          analogy: "종이를 손톱으로 찢을 때 테두리에 일어나는 까칠한 쇠 가시입니다.",
+          tip: "날카로우니 맨손으로 만지지 말고, 정지 후 승인된 디버링·칩 제거 절차를 따르세요."
+        },
+        {
+          id: "T-03",
+          cat: "surface",
+          tags: ["#채터링", "#공구편향", "#주축부하"],
+          aliases: ["채터링", "chatter", "떨림", "울림", "진동"],
+          source: "",
+          official: "채터링 (가공 진동)",
+          slang: "떨림 / 울림 / 쇠소리",
+          analogy: "칠판에 분필을 세워 긁을 때 '끼이익' 소리와 점선 자국이 남는 현상입니다.",
+          tip: "간섭 없는 범위에서 공구 돌출 길이를 줄여 강성을 확보하세요."
+        },
+        {
+          id: "T-04",
+          cat: "dim",
+          tags: ["#백래시", "#오프셋보정"],
+          aliases: ["백래시", "backlash", "유격", "헛돌음", "놀이"],
+          source: "",
+          official: "백래시 (이송 유격)",
+          slang: "유격 / 헛돌음 / 놀이",
+          analogy: "페달을 반대 방향으로 돌릴 때 체인이 맞물리기 전까지 헛도는 틈입니다.",
+          tip: "이송 방향 전환 시 치수 편차가 반복되면 이송계 유격을 점검하세요."
+        },
+        {
+          id: "T-05",
+          cat: "dim",
+          tags: ["#열변형", "#오프셋보정", "#절삭유"],
+          aliases: ["열변형", "thermal expansion", "열 먹음", "열팽창"],
+          source: "",
+          official: "열변형 (열팽창)",
+          slang: "열 먹음 / 식으면 줄어듦",
+          analogy: "더워지면 늘어나고 식으면 줄어드는 금속의 온도 반응입니다.",
+          tip: "가동 초기 제조사 예열 절차를 지키고 열 안정 후 정삭하세요."
+        },
+        {
+          id: "T-06",
+          cat: "surface",
+          tags: ["#구성인선", "#칩배출", "#공구수명"],
+          aliases: ["구성인선", "bue", "built-up edge", "칩 붙음", "떡짐"],
+          source: "",
+          official: "구성인선 (날 끝 용착)",
+          slang: "날에 칩 붙음 / 떡짐",
+          analogy: "뜨거운 팬에 반죽이 눌어붙어 다음 면까지 망가뜨리는 현상입니다.",
+          tip: "절삭유 분사를 날 끝에 맞추고 코팅 인서트를 사용하세요."
+        },
+        {
+          id: "T-07",
+          cat: "dim",
+          tags: ["#오프셋보정"],
+          aliases: ["허용 공차", "tolerance", "공차", "봐주는 범위"],
+          source: "",
+          official: "허용 공차",
+          slang: "공차 / 봐주는 범위",
+          analogy: "정사이즈 앞뒤로 합격 인정되는 여유 폭입니다.",
+          tip: "공차 끝선이 아니라 중앙값을 목표로 맞추는 것이 안전합니다."
+        },
+        {
+          id: "T-08",
+          cat: "surface",
+          tags: ["#버(바리)"],
+          aliases: ["모따기", "챔퍼", "chamfer", "씨면", "면치기"],
+          source: "",
+          official: "모따기 (챔퍼)",
+          slang: "씨면 / 면치기",
+          analogy: "모서리 부딪힘·버를 줄이기 위해 비스듬히 깎는 마감입니다.",
+          tip: "도면에 지정된 모따기 규격을 따르세요."
+        }
+      ];
+
+      const CASE_LOGS = {
+        "01": [
+          {
+            caseId: "CASE-01",
+            tags: ["#열변형", "#오프셋보정"],
+            situation: "오전 첫 가동 직후 소재를 재고 보정값을 넣은 뒤, 설비·소재가 데워지며 외경 치수가 달라짐.",
+            cause: "열팽창·미예열 측정 및 급보정: 예열이 덜 된 기준값으로 오프셋을 한 번에 수정함.",
+            lesson: "제조사 예열 절차 후 시가공 치수를 확인하고, 보정은 승인 절차에 따라 단계적으로 적용."
+          },
+          {
+            caseId: "CASE-02",
+            tags: ["#백래시", "#공구편향"],
+            situation: "단차 치수는 맞으나 반대 방향 진입 홈 폭만 좁게 나와 조립 간섭 발생.",
+            cause: "기준면 칩 끼임·백래시 누적: 안착면 이물질과 이송 방향 전환 유격이 겹침.",
+            lesson: "정지 후 기준면·바이스 칩 제거 및 정삭 진입 방향 통일."
+          }
+        ],
+        "02": [
+          {
+            caseId: "CASE-01",
+            tags: ["#칩배출", "#구성인선"],
+            situation: "정삭 면에 긁힘이 길게 남고 모서리 버(바리)가 두꺼워짐.",
+            cause: "칩 재절삭·절삭유 각도 이탈: 노즐이 날 끝을 벗어나 칩이 끼며 재절삭됨.",
+            lesson: "주축 정지 상태에서 절삭유 노즐이 날 끝 정중앙을 향하는지 직접 확인."
+          },
+          {
+            caseId: "CASE-02",
+            tags: ["#채터링", "#버(바리)"],
+            situation: "깊은 포켓 벽면 가공 시 떨림음과 물결 무늬 채터링 자국 발생.",
+            cause: "오버행 과다·인선 치핑: 공구 돌출이 긴 상태로 절입량을 줄이지 않아 진동·파손 발생.",
+            lesson: "돌출 길이는 간섭 없는 최소로 줄이고, 떨림 시 즉시 정지해 날 끝 확인."
+          }
+        ],
+        "03": [
+          {
+            caseId: "CASE-01",
+            tags: ["#공구수명", "#주축부하"],
+            situation: "가공 중 파단음과 함께 엔드밀 날 끝이 부러지며 가공면 손상.",
+            cause: "오버행 과다·부하 초과: 깊은 홈 장돌출 상태에서 이송을 줄이지 않아 부하 한계 초과.",
+            lesson: "부하 급변·이상음 시 즉시 정지 후 공구·가공 상태 점검."
+          },
+          {
+            caseId: "CASE-02",
+            tags: ["#칩배출", "#절삭유"],
+            situation: "깊은 홀 드릴링 중 칩 배출 불량으로 드릴 비틀림 파손.",
+            cause: "펙 조건 과다·절삭유 미도달: 1회 절입이 깊고 홀 안쪽 냉각·배출이 부족해 칩 막힘.",
+            lesson: "제조사 권장 펙 조건·칩 배출 확인 및 칩 막힘 점검."
+          }
+        ]
+      };
+
+      const QUIZ = {
+        summaries: {
+          "01": {
+            code: "유형 01",
+            title: "치수 오차 핵심 요약",
+            desc: "내경·외경·단차 치수 이탈 불량입니다. 척 칩 끼임·열변형·백래시·마모 보정 순으로 확인합니다.",
+            official: "허용 공차 & 런아웃",
+            slang: "공차 / 센터 빠짐(후레)",
+            kpi1: "치수 이탈 · 테이퍼 오차",
+            kpi2: "마이크로미터 · 다이얼 게이지",
+            kpi3: "",
+            tip: "측정 전 소재 온도와 기준을 확인하고 승인된 보정 절차를 따르세요."
+          },
+          "02": {
+            code: "유형 02",
+            title: "표면 불량 핵심 요약",
+            desc: "채터링·뜯김·긁힘·버 발생 불량입니다. 구성인선·절삭유 각도·공구 돌출 길이를 확인합니다.",
+            official: "버 · 채터링 · 구성인선",
+            slang: "바리 · 떨림 · 날에 칩 붙음",
+            kpi1: "떨림 자국 · 표면 긁힘",
+            kpi2: "확대경 · 표면 조도 측정기",
+            kpi3: "",
+            tip: "공구 돌출을 최소화하고 절삭유 노즐을 날 끝 정중앙에 맞추세요."
+          },
+          "03": {
+            code: "유형 03",
+            title: "공구 파손과 마모 핵심 요약",
+            desc: "부하 급상승·이상음과 공구 파손·급마모 상태입니다. 칩 막힘과 홀더 흔들림을 점검합니다.",
+            official: "주축 부하 · 펙 사이클",
+            slang: "부하 뜸 · 칩 막힘 · 날 나감",
+            kpi1: "인선 치핑 · 공구 파단",
+            kpi2: "부하 게이지 · 다이얼 게이지",
+            kpi3: "",
+            tip: "파손 시 임의 원점 복귀나 수동 축 이동을 하지 말고 안전 정지 후 복구 절차를 따르세요."
+          }
+        },
+        questions: [
+          {
+            defectId: "01",
+            source: "",
+            q: "이송축이 정방향에서 역방향으로 바뀔 때 잠깐 헛도는 틈을 의미하는 용어는?",
+            options: ["백래시 (이송 유격)", "모따기 (챔퍼)", "열변형", "런아웃"],
+            ans: 0,
+            exp: "백래시는 이송 방향 전환 시 발생하는 기계적 유격(놀이)입니다."
+          },
+          {
+            defectId: "01",
+            source: "",
+            q: "회전하는 공작물이나 공구를 다이얼 게이지로 확인할 때 지시값이 한 바퀴 동안 변하는 현상은?",
+            options: ["런아웃 (회전 흔들림)", "바리", "모따기", "구성인선"],
+            ans: 0,
+            exp: "런아웃은 회전 중 측정 지시값의 변화이며, 도면 기하공차와 구분해야 합니다."
+          },
+          {
+            defectId: "01",
+            source: "",
+            q: "아침 첫 가동 시 설비가 데워지며 가공 치수가 변하는 현상을 뜻하는 용어는?",
+            options: ["열변형 (열팽창)", "구성인선", "채터링", "모따기"],
+            ans: 0,
+            exp: "열변형은 온도 변화에 따른 열팽창·냉각 수축으로 치수가 변하는 현상입니다."
+          },
+          {
+            defectId: "01",
+            source: "",
+            q: "도면에서 치수가 벗어나도 합격으로 인정해 주는 여유 범위를 무엇이라 하나요?",
+            options: ["허용 공차", "백래시", "구성인선", "펙 사이클"],
+            ans: 0,
+            exp: "허용 공차는 기준 치수에서 허용되는 오차 범위입니다."
+          },
+          {
+            defectId: "01",
+            source: "",
+            q: "치수 오차가 발생했을 때 공구 보정값을 변경하기 전에 우선 확인해야 할 것은?",
+            options: ["측정값·도면 기준·오차 원인과 승인된 보정 절차", "오차 전체를 추정해 즉시 입력", "일시 정지 중 원인 확인 없이 보정", "보정값과 관계없이 이송 속도 최대화"],
+            ans: 0,
+            exp: "원인을 확인한 뒤 설비·공정의 승인된 보정 절차에 따라 조정해야 합니다."
+          },
+          {
+            defectId: "02",
+            source: "",
+            q: "선배 작업자가 \"소재 끝단에 바리가 너무 많이 떴다, 모따기 깊이부터 다시 봐\"라고 말했습니다. '바리'의 도면 용어는?",
+            options: ["버 / 미세 돌기", "백래시 (이송 유격)", "모따기 (챔퍼)", "열변형 (열팽창)"],
+            ans: 0,
+            exp: "바리는 절삭 후 모서리에 생기는 미세 돌출부(버)를 뜻합니다."
+          },
+          {
+            defectId: "02",
+            source: "",
+            q: "가공 중 '끼이익' 소리와 함께 표면에 점선 같은 물결 무늬가 남는 현상은?",
+            options: ["채터링 (가공 진동)", "구성인선", "백래시", "모따기"],
+            ans: 0,
+            exp: "채터링은 가공 중 진동 떨림으로 표면에 물결 자국이 남는 현상입니다."
+          },
+          {
+            defectId: "02",
+            source: "",
+            q: "가공 시 날 끝에 쇳가루가 녹아 들러붙어 표면이 거칠어지는 현상은?",
+            options: ["구성인선 (날 끝 용착)", "런아웃", "버 (바리)", "표면 조도"],
+            ans: 0,
+            exp: "구성인선은 칩이 날 끝에 용착되어 표면을 긁는 현상입니다."
+          },
+          {
+            defectId: "02",
+            source: "",
+            q: "날카로운 모서리나 버를 없애기 위해 45도로 살짝 깎아내는 마감 작업의 도면 용어는?",
+            options: ["모따기 (챔퍼)", "백래시", "런아웃", "열변형"],
+            ans: 0,
+            exp: "모따기(챔퍼)는 현장에서 '씨면'·'면치기'로 불리는 모서리 마감입니다."
+          },
+          {
+            defectId: "02",
+            source: "",
+            q: "정삭 가공면의 거칠기 불량을 줄이기 위해 가장 먼저 확인할 절삭유 점검 사항은?",
+            options: ["노즐이 공구 날 끝 정중앙을 향하는지 확인", "절삭유를 끄고 건식으로만 정삭", "절삭유 통을 비우고 에어만 분사", "사포로 가공면을 직접 문질러 정리"],
+            ans: 0,
+            exp: "절삭유 노즐 각도가 맞지 않으면 칩 배출·냉각 부족으로 긁힘과 재절삭이 생깁니다."
+          },
+          {
+            defectId: "03",
+            source: "",
+            q: "깊은 구멍을 한 번에 뚫지 않고 조금씩 끊어 뚫으며 칩을 내보내는 가공 방식은?",
+            options: ["펙 사이클 (쪼개 뚫기)", "백래시 보정", "모따기 (챔퍼)", "연삭 드레싱"],
+            ans: 0,
+            exp: "펙 사이클은 깊은 홀에서 칩 막힘에 의한 파손을 줄이기 위한 스텝 가공입니다."
+          },
+          {
+            defectId: "03",
+            source: "",
+            q: "가공 중 공구가 파손되었을 때 우선 취해야 할 조치는?",
+            options: ["설비를 안전하게 정지하고 정해진 복구 절차 확인", "즉시 원점 복귀 실행", "주축 회전수를 높여 공구 제거", "회전부에 손을 넣어 파편 제거"],
+            ans: 0,
+            exp: "임의 축 이동이나 회전부 접근은 위험하므로 안전 정지 후 제조사·현장 복구 절차를 따르세요."
+          },
+          {
+            defectId: "03",
+            source: "",
+            q: "새 공구를 갈아 끼운 뒤에도 한쪽 날만 깎여 금방 다시 부러질 때 의심해야 할 부위는?",
+            options: ["척 내경과 홀더 테이퍼의 이물질·흔들림", "모니터 화면 밝기 설정", "작업실 바닥 청소 상태", "소재 모따기 각도"],
+            ans: 0,
+            exp: "척·홀더 이물질이나 런아웃이 크면 한쪽 날에만 부하가 집중됩니다."
+          },
+          {
+            defectId: "03",
+            source: "",
+            q: "공구 돌출 길이(오버행)가 너무 길 때 주로 발생하는 문제는?",
+            options: ["공구 휨·진동으로 인한 날 끝 치핑 및 파손", "소재 온도가 영하로 급강하", "척 물림 압력이 무한대로 상승", "도면 허용 공차가 자동으로 넓어짐"],
+            ans: 0,
+            exp: "돌출 길이가 길면 강성이 떨어져 떨림과 치핑·파손 위험이 커집니다."
+          },
+          {
+            defectId: "03",
+            source: "",
+            q: "공구 파손 후 새 공구로 교체해 프로그램 중간부터 다시 시작할 때 꼭 확인해야 할 항목은?",
+            options: ["절삭유 켜기 및 공구 길이·직경 보정 적용 여부", "이전 불량품과 정상품 섞어 보관", "부하 게이지 확인 없이 최대 이송 실행", "공구 길이 측정 생략"],
+            ans: 0,
+            exp: "중간 재시작 시 절삭유와 보정 코드 누락은 충돌·재파손으로 이어집니다."
+          }
+        ]
+      };
+
+      const stepNames = ["즉시 정지·격리", "기준·현상 점검", "원인 분리·조치", "재점검·기록"];
+
+      const CLASS_NAV_BASE = "nav-view-btn min-h-[48px] sm:min-h-touch-target px-3 sm:px-4 py-2 sm:py-2.5 border-2 rounded-sm inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 transition-colors duration-key-press ease-key-press";
+      const CLASS_DEFECT_TAB_BASE = "defect-tab min-h-[52px] sm:min-h-touch-target px-2.5 sm:px-4 py-2 sm:py-2.5 border-2 rounded-sm flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press min-w-0";
+      const CLASS_QUIZ_TAB_BASE = "quiz-defect-tab min-h-[52px] sm:min-h-touch-target px-2.5 sm:px-4 py-2 sm:py-2.5 border-2 rounded-sm flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press min-w-0";
+      const CLASS_STEP_BTN_BASE = "step-seq-btn min-h-[52px] sm:min-h-touch-target border-2 rounded px-3 py-2 flex flex-col items-start justify-center text-left transition-colors duration-key-press ease-key-press min-w-0";
+      const CLASS_DICT_CAT_BASE = "dict-cat-btn min-h-[48px] sm:min-h-touch-target px-2.5 sm:px-5 py-2 sm:py-2.5 border-2 rounded-sm font-label text-body-md sm:text-label-lg text-center";
+
+      const STORAGE_KEY = "cnc_defect_guide_progress_v1";
+      let copyTimer = null;
+
+      // 부가 영역 접힘 상태는 기본 접힘(false)으로 시작
+      let state = {
+        activeView: "diagnosis",
+        defectId: "01",
+        stepIdx: 0,
+        casesExpanded: false,
+        termsExpanded: false,
+        completedSteps: {
+          "01": [false, false, false, false],
+          "02": [false, false, false, false],
+          "03": [false, false, false, false]
+        },
+        checkedItems: {},
+        searchQuery: "",
+        tagFilter: "",
+        tagStepIdx: null,
+        tagSource: "",
+        tagNote: "",
+        dictCat: "all",
+        dictSearch: "",
+        quizDefectId: "01",
+        quizIdx: 0,
+        quizScore: 0,
+        quizFinished: false,
+        answeredCurrent: false
+      };
+
+      function saveDiagnosisState() {
+        try {
+          const payload = {
+            defectId: state.defectId,
+            stepIdx: state.stepIdx,
+            completedSteps: state.completedSteps,
+            checkedItems: state.checkedItems
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function loadDiagnosisState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return;
+          if (parsed.defectId && Object.prototype.hasOwnProperty.call(DEFECTS, parsed.defectId)) {
+            state.defectId = parsed.defectId;
+          }
+          if (Number.isInteger(parsed.stepIdx) && parsed.stepIdx >= 0 && parsed.stepIdx <= 3) {
+            state.stepIdx = parsed.stepIdx;
+          }
+          if (parsed.completedSteps && typeof parsed.completedSteps === "object") {
+            Object.keys(DEFECTS).forEach((id) => {
+              const arr = parsed.completedSteps[id];
+              if (Array.isArray(arr) && arr.length === 4) {
+                state.completedSteps[id] = arr.map(Boolean);
+              }
+            });
+          }
+          if (parsed.checkedItems && typeof parsed.checkedItems === "object" && !Array.isArray(parsed.checkedItems)) {
+            const sanitized = {};
+            Object.keys(parsed.checkedItems).forEach((k) => {
+              if (parsed.checkedItems[k] === true) {
+                sanitized[k] = true;
+              }
+            });
+            state.checkedItems = sanitized;
+          }
+        } catch (e) {
+          // Ignore malformed storage data
+        }
+      }
+
+      function cleanSource(src) {
+        if (!src || src.includes("예시")) return "";
+        return src;
+      }
+
+      function setBadge(el, src) {
+        const clean = cleanSource(src);
+        if (clean) {
+          el.hidden = false;
+          el.textContent = clean;
+        } else {
+          el.hidden = true;
+          el.textContent = "";
+        }
+      }
+
+      function syncOptionalPanelsUI() {
+        const casesPanel = document.getElementById("cases-panel");
+        const casesBtn = document.getElementById("toggle-cases-btn");
+        const casesLabel = document.getElementById("toggle-cases-label");
+        const casesIcon = document.getElementById("toggle-cases-icon");
+
+        casesPanel.hidden = !state.casesExpanded;
+        casesBtn.setAttribute("aria-expanded", state.casesExpanded ? "true" : "false");
+        casesLabel.textContent = state.casesExpanded ? "가상 사례 접기" : "가상 사례 보기";
+        casesIcon.textContent = state.casesExpanded ? "expand_less" : "expand_more";
+
+        const termsPanel = document.getElementById("terminology-panel");
+        const termsBtn = document.getElementById("toggle-terms-btn");
+        const termsLabel = document.getElementById("toggle-terms-label");
+        const termsIcon = document.getElementById("toggle-terms-icon");
+
+        termsPanel.hidden = !state.termsExpanded;
+        termsBtn.setAttribute("aria-expanded", state.termsExpanded ? "true" : "false");
+        termsLabel.textContent = state.termsExpanded ? "관련 현장 용어 접기" : "관련 현장 용어 보기";
+        termsIcon.textContent = state.termsExpanded ? "expand_less" : "expand_more";
+      }
+
+      function switchView(view) {
+        state.activeView = view;
+        document.querySelectorAll(".nav-view-btn").forEach((btn) => {
+          const isActive = btn.dataset.view === view;
+          if (isActive) {
+            btn.setAttribute("aria-current", "page");
+            btn.className = `${CLASS_NAV_BASE} bg-cobalt-blue text-on-cobalt-blue border-cobalt-blue`;
+          } else {
+            btn.removeAttribute("aria-current");
+            btn.className = `${CLASS_NAV_BASE} bg-bezel-surface text-on-bezel-surface border-bezel-border hover:border-cobalt-blue`;
+          }
+        });
+
+        document.getElementById("header-diagnosis").hidden = view !== "diagnosis";
+        document.getElementById("header-glossary").hidden = view !== "glossary";
+        document.getElementById("header-quiz").hidden = view !== "quiz";
+        document.getElementById("header-quality").hidden = view !== "quality";
+
+        document.getElementById("view-diagnosis").hidden = view !== "diagnosis";
+        document.getElementById("view-glossary").hidden = view !== "glossary";
+        document.getElementById("view-quiz").hidden = view !== "quiz";
+        document.getElementById("view-quality").hidden = view !== "quality";
+      }
+
+      function renderCaseLogs() {
+        const cases = CASE_LOGS[state.defectId] || [];
+        document.getElementById("case-count-badge").textContent = `가상 사례 ${cases.length}건`;
+        const list = document.getElementById("case-log-list");
+        list.innerHTML = "";
+
+        cases.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "bg-surface border-2 border-outline rounded p-3.5 flex flex-col gap-2.5";
+          const tagsHtml = item.tags
+            .map((tag) => `<span data-design-text-token="body-md" class="px-2 py-0.5 bg-cobalt-tint text-on-cobalt-tint border-2 border-cobalt-blue rounded-sm font-mono text-body-sm">${tag}</span>`)
+            .join("");
+
+          card.innerHTML = `
+            <header class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-outline pb-2">
+              <span data-design-text-token="body-md" class="px-2.5 py-0.5 bg-control-bezel text-on-control-bezel rounded-sm font-mono text-body-sm tabular-nums">${item.caseId}</span>
+              <div class="flex flex-wrap items-center gap-1.5">${tagsHtml}</div>
+            </header>
+            <div class="flex flex-col gap-2">
+              <div class="bg-surface-container border-2 border-outline rounded-sm p-2.5 flex flex-col gap-0.5">
+                <span data-design-text-token="body-sm" class="font-label text-body-sm text-on-surface-muted">[상황]</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${item.situation}</p>
+              </div>
+              <div class="bg-safety-amber-bg border-2 border-safety-amber rounded-sm p-2.5 flex flex-col gap-0.5">
+                <span data-design-text-token="body-sm" class="font-label text-body-sm text-on-safety-amber-bg">[원인]</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-safety-amber-bg">${item.cause}</p>
+              </div>
+              <div class="bg-signal-green-tint border-2 border-signal-green rounded-sm p-2.5 flex flex-col gap-0.5">
+                <span data-design-text-token="body-sm" class="font-label text-body-sm text-on-signal-green-tint">[조치·교훈]</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-signal-green-tint">${item.lesson}</p>
+              </div>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+      }
+
+      function renderA4Sheet() {
+        const defect = DEFECTS[state.defectId];
+        document.getElementById("a4-sheet-title").textContent = `${defect.title} — A4 한 장 확인 순서`;
+        const body = document.getElementById("a4-sheet-body");
+        body.innerHTML = "";
+
+        const safetyBanner = document.createElement("div");
+        safetyBanner.className = "bg-safety-amber-bg text-on-safety-amber-bg border-2 border-safety-amber rounded-sm p-3.5 flex items-start gap-2.5";
+        safetyBanner.innerHTML = `
+          <span class="material-symbols-outlined text-safety-amber text-headline-md shrink-0" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-safety-amber-bg">안전 경고 (회전 중 측정 · 맨손 칩 제거 금지)</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-safety-amber-bg">주축·이송 완전 정지 후 브러시·전용 집게로 점검·제거하세요.</p>
+          </div>
+        `;
+        body.appendChild(safetyBanner);
+
+        const quickSource = cleanSource(defect.quick3Source);
+        const quickSourceHtml = quickSource
+          ? `<span data-design-text-token="body-md" class="px-2.5 py-0.5 bg-surface-muted text-on-surface border-2 border-outline rounded-sm font-label text-body-sm">${quickSource}</span>`
+          : "";
+
+        const quickBox = document.createElement("div");
+        quickBox.className = "bg-surface border-2 border-outline rounded-sm p-3.5 flex flex-col gap-2";
+        quickBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-outline pb-2">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">먼저 확인할 3가지</span>
+            ${quickSourceHtml}
+          </div>
+          <ol class="flex flex-col gap-1 list-decimal list-inside font-body text-body-md text-on-surface">
+            ${defect.quick3.map((q) => `<li>${q}</li>`).join("")}
+          </ol>
+        `;
+        body.appendChild(quickBox);
+
+        defect.steps.forEach((step, idx) => {
+          const hasDanger = idx === 0 || idx === 1 || step.checks.some((c) => c.includes("칩") || c.includes("측정") || c.includes("회전"));
+          const dangerBadge = hasDanger
+            ? `<span data-design-text-token="body-md" class="px-2 py-0.5 bg-safety-amber text-on-safety-amber rounded-sm font-label text-body-sm">주의: 회전 중 측정·맨손 칩 제거 금지</span>`
+            : "";
+          const stepSource = cleanSource(step.source);
+          const stepSourceBadge = stepSource
+            ? `<span data-design-text-token="body-md" class="px-2 py-0.5 bg-surface-muted text-on-surface border-2 border-outline rounded-sm font-label text-body-sm">${stepSource}</span>`
+            : "";
+
+          const stepBox = document.createElement("div");
+          stepBox.className = "bg-surface border-2 border-outline rounded-sm p-3.5 flex flex-col gap-2";
+          stepBox.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-outline pb-2">
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="body-md" class="px-2 py-0.5 bg-cobalt-blue text-on-cobalt-blue rounded-sm font-mono text-body-sm tabular-nums">${idx + 1}단계</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${step.title}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${dangerBadge}
+                ${stepSourceBadge}
+              </div>
+            </div>
+            <ul class="flex flex-col gap-1 list-disc list-inside font-body text-body-md text-on-surface">
+              ${step.checks.map((c) => `<li>${c}</li>`).join("")}
+            </ul>
+          `;
+          body.appendChild(stepBox);
+        });
+      }
+
+      function renderDefectWorkspace() {
+        const defect = DEFECTS[state.defectId];
+        const step = defect.steps[state.stepIdx];
+        const doneArr = state.completedSteps[state.defectId];
+
+        document.getElementById("active-defect-code").textContent = defect.code;
+        document.getElementById("active-defect-title").textContent = defect.title;
+        document.getElementById("active-defect-tol").textContent = defect.tol;
+        setBadge(document.getElementById("quick3-source-badge"), defect.quick3Source);
+
+        const quick3List = document.getElementById("quick3-list");
+        quick3List.innerHTML = "";
+        defect.quick3.forEach((line) => {
+          const li = document.createElement("li");
+          li.className = "p-2.5 bg-surface border-2 border-outline rounded-sm font-body text-body-md text-on-surface";
+          li.innerHTML = `<span data-design-text-token="body-md">${line}</span>`;
+          quick3List.appendChild(li);
+        });
+
+        document.getElementById("active-defect-summary").textContent = defect.summary;
+
+        const tagsContainer = document.getElementById("cause-tags-container");
+        tagsContainer.innerHTML = "";
+        defect.tags.forEach((tagObj) => {
+          const isSelected = state.tagFilter === tagObj.label;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          btn.className = isSelected
+            ? "min-h-[40px] px-3 py-1.5 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded-sm font-mono text-body-sm transition-colors duration-key-press ease-key-press"
+            : "min-h-[40px] px-3 py-1.5 bg-surface text-on-surface border-2 border-outline rounded-sm font-mono text-body-sm transition-colors duration-key-press ease-key-press hover:border-cobalt-blue";
+          btn.innerHTML = `<span data-design-text-token="body-md">${tagObj.label}</span>`;
+          btn.addEventListener("click", () => {
+            if (state.tagFilter === tagObj.label) {
+              state.tagFilter = "";
+              state.tagStepIdx = null;
+              state.tagSource = "";
+              state.tagNote = "";
+            } else {
+              state.tagFilter = tagObj.label;
+              state.tagStepIdx = tagObj.stepIdx;
+              state.tagSource = tagObj.source;
+              state.tagNote = tagObj.note;
+              state.stepIdx = tagObj.stepIdx;
+              // 원인 태그 선택 시 관련 현장 용어 패널 자동 펼침
+              state.termsExpanded = true;
+            }
+            saveDiagnosisState();
+            renderDefectWorkspace();
+            renderTerminology();
+          });
+          tagsContainer.appendChild(btn);
+        });
+
+        const banner = document.getElementById("cause-link-banner");
+        if (state.tagFilter && state.tagStepIdx !== null) {
+          banner.hidden = false;
+          document.getElementById("cause-link-title").textContent = `선택 원인: ${state.tagFilter} → ${state.tagStepIdx + 1}단계 ${stepNames[state.tagStepIdx]}`;
+          setBadge(document.getElementById("cause-link-source"), state.tagSource);
+          document.getElementById("cause-link-desc").textContent = state.tagNote;
+        } else {
+          banner.hidden = true;
+        }
+
+        document.querySelectorAll(".defect-tab").forEach((tab) => {
+          const isActive = tab.dataset.defectId === state.defectId;
+          tab.setAttribute("aria-selected", isActive ? "true" : "false");
+          tab.className = isActive
+            ? `${CLASS_DEFECT_TAB_BASE} bg-cobalt-blue text-on-cobalt-blue border-cobalt-blue`
+            : `${CLASS_DEFECT_TAB_BASE} bg-bezel-surface text-on-bezel-surface border-bezel-border hover:border-cobalt-blue`;
+        });
+
+        document.querySelectorAll(".step-seq-btn").forEach((btn, idx) => {
+          const isDone = doneArr[idx];
+          const isCurrent = idx === state.stepIdx;
+          if (isCurrent) {
+            btn.setAttribute("aria-current", "step");
+            btn.className = `${CLASS_STEP_BTN_BASE} bg-cobalt-blue text-on-cobalt-blue border-cobalt-blue`;
+          } else if (isDone) {
+            btn.removeAttribute("aria-current");
+            btn.className = `${CLASS_STEP_BTN_BASE} bg-signal-green text-on-signal-green border-signal-green`;
+          } else {
+            btn.removeAttribute("aria-current");
+            btn.className = `${CLASS_STEP_BTN_BASE} bg-surface-container text-on-surface border-outline hover:border-cobalt-blue`;
+          }
+          const numLabel = `${idx + 1}단계`;
+          const statusSuffix = isDone && !isCurrent ? " (완료)" : "";
+          btn.innerHTML = `<span data-design-text-token="body-md" class="font-mono text-body-sm tabular-nums">${numLabel}${statusSuffix}</span><span data-design-text-token="label-lg" class="font-label text-body-md sm:text-label-lg leading-tight">${stepNames[idx]}</span>`;
+        });
+
+        document.getElementById("step-badge-num").textContent = `${state.stepIdx + 1}단계`;
+        document.getElementById("step-detail-title").textContent = step.title;
+        setBadge(document.getElementById("step-source-badge"), step.source);
+        document.getElementById("step-caution-text").textContent = step.caution;
+
+        const pill = document.getElementById("step-status-pill");
+        if (doneArr[state.stepIdx]) {
+          pill.textContent = "완료";
+          pill.className = "px-3 py-0.5 bg-signal-green text-on-signal-green border-2 border-signal-green rounded-sm font-label text-body-sm";
+        } else {
+          pill.textContent = "진행 중";
+          pill.className = "px-3 py-0.5 bg-cobalt-tint text-on-cobalt-tint border-2 border-cobalt-blue rounded-sm font-label text-body-sm";
+        }
+
+        const checklistEl = document.getElementById("step-checklist");
+        checklistEl.innerHTML = "";
+        step.checks.forEach((text, cIdx) => {
+          const key = `${state.defectId}-${state.stepIdx}-${cIdx}`;
+          const checked = !!state.checkedItems[key];
+          const row = document.createElement("button");
+          row.type = "button";
+          row.setAttribute("role", "checkbox");
+          row.setAttribute("aria-checked", checked ? "true" : "false");
+          row.className = checked
+            ? "w-full min-h-[48px] px-3.5 py-2.5 bg-signal-green-tint text-on-signal-green-tint border-2 border-signal-green rounded flex items-center gap-3 text-left transition-colors duration-key-press ease-key-press"
+            : "w-full min-h-[48px] px-3.5 py-2.5 bg-surface text-on-surface border-2 border-outline rounded flex items-center gap-3 text-left transition-colors duration-key-press ease-key-press hover:border-cobalt-blue";
+          const iconName = checked ? "check_box" : "check_box_outline_blank";
+          row.innerHTML = `<span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">${iconName}</span><span data-design-text-token="body-md" class="font-body text-body-md">${text}</span>`;
+          row.addEventListener("click", () => {
+            state.checkedItems[key] = !state.checkedItems[key];
+            saveDiagnosisState();
+            renderDefectWorkspace();
+          });
+          checklistEl.appendChild(row);
+        });
+
+        const nextBtn = document.getElementById("complete-step-btn");
+        const nextBtnLabel = document.getElementById("complete-step-btn-label");
+        if (state.stepIdx < 3) {
+          nextBtnLabel.textContent = "현재 단계 완료 체크 & 다음 단계 이동";
+          nextBtn.className = "w-full min-h-touch-target px-5 sm:px-6 py-3 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-key-press ease-key-press hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-blue";
+        } else {
+          nextBtnLabel.textContent = doneArr[3] ? "4단계 점검 완료됨" : "마지막 단계 완료 체크";
+          nextBtn.className = doneArr[3]
+            ? "w-full min-h-touch-target px-5 sm:px-6 py-3 bg-signal-green text-on-signal-green border-2 border-signal-green rounded font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-key-press ease-key-press"
+            : "w-full min-h-touch-target px-5 sm:px-6 py-3 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-key-press ease-key-press hover:opacity-90";
+        }
+
+        const doneCount = doneArr.filter(Boolean).length;
+        const pct = Math.round((doneCount / 4) * 100);
+        document.getElementById("progress-text").textContent = `${doneCount} / 4 완료 (${pct}%)`;
+        const segments = document.getElementById("progress-segments").children;
+        for (let i = 0; i < 4; i++) {
+          segments[i].className = doneArr[i]
+            ? "h-2.5 bg-signal-green border border-signal-green rounded-none"
+            : (i === state.stepIdx
+              ? "h-2.5 bg-cobalt-blue border border-cobalt-blue rounded-none"
+              : "h-2.5 bg-surface-muted border border-outline rounded-none");
+        }
+
+        renderCaseLogs();
+        if (!document.getElementById("a4-sheet-modal").hidden) {
+          renderA4Sheet();
+        }
+        syncOptionalPanelsUI();
+      }
+
+      function renderTerminology() {
+        const list = document.getElementById("terminology-list");
+        const q = state.searchQuery.trim().toLowerCase();
+
+        const filtered = TERMS.filter((t) => {
+          const matchTag = !state.tagFilter || t.tags.includes(state.tagFilter);
+          const matchAlias = t.aliases.some((a) => a.toLowerCase().includes(q));
+          const matchQ = !q ||
+            matchAlias ||
+            t.official.toLowerCase().includes(q) ||
+            t.slang.toLowerCase().includes(q) ||
+            t.analogy.toLowerCase().includes(q) ||
+            t.tip.toLowerCase().includes(q);
+          return matchTag && matchQ;
+        });
+
+        // 검색어 입력 시 검색 결과가 있을 때 관련 현장 용어 패널 자동 펼침
+        if (q && filtered.length > 0) {
+          state.termsExpanded = true;
+        }
+
+        document.getElementById("term-count-badge").textContent = `총 ${filtered.length}개 용어`;
+
+        const mobileJumpBtn = document.getElementById("mobile-search-jump-btn");
+        const mobileJumpText = document.getElementById("mobile-search-jump-text");
+        if (q && filtered.length > 0) {
+          mobileJumpBtn.hidden = false;
+          mobileJumpText.textContent = `'${state.searchQuery.trim()}' 검색 결과 ${filtered.length}개`;
+        } else {
+          mobileJumpBtn.hidden = true;
+        }
+
+        list.innerHTML = "";
+
+        if (filtered.length === 0) {
+          const emptyCard = document.createElement("div");
+          emptyCard.className = "bg-surface border-2 border-outline rounded p-5 text-center flex flex-col items-center gap-3";
+          emptyCard.innerHTML = `
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">일치하는 현장 용어가 없습니다</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">교재에 없는 현장어는 실습 교사나 선임자에게 확인하세요.</p>
+            <button type="button" id="reset-term-filters-btn" class="min-h-[40px] px-4 py-1.5 bg-surface text-cobalt-blue border-2 border-cobalt-blue rounded-sm font-label text-body-sm hover:bg-cobalt-tint">필터 초기화</button>
+          `;
+          list.appendChild(emptyCard);
+          document.getElementById("reset-term-filters-btn").addEventListener("click", () => {
+            state.searchQuery = "";
+            state.tagFilter = "";
+            state.tagStepIdx = null;
+            state.tagSource = "";
+            state.tagNote = "";
+            document.getElementById("term-search-input").value = "";
+            renderDefectWorkspace();
+            renderTerminology();
+          });
+          syncOptionalPanelsUI();
+          return;
+        }
+
+        filtered.forEach((term) => {
+          const src = cleanSource(term.source);
+          const srcHtml = src
+            ? `<span data-design-text-token="body-md" class="px-2 py-0.5 bg-surface-muted text-on-surface border-2 border-outline rounded-sm font-label text-body-sm">${src}</span>`
+            : "";
+          const card = document.createElement("article");
+          card.setAttribute("data-component-id", "card-elevated");
+          card.setAttribute("data-component-type", "card");
+          card.setAttribute("data-component-variant", "outlined");
+          card.className = "bg-surface text-on-surface-container border-2 border-outline rounded p-3.5 sm:p-4 flex flex-col gap-2.5";
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              ${srcHtml}
+              <span data-design-text-token="body-md" class="font-mono text-body-sm text-on-surface-muted">별칭: ${term.aliases.slice(0, 3).join(", ")}</span>
+            </div>
+            <header class="grid grid-cols-1 sm:grid-cols-2 gap-2 border-b-2 border-outline pb-2.5">
+              <div class="bg-surface-container p-2.5 border-2 border-outline rounded-sm flex flex-col gap-0.5">
+                <span data-design-text-token="body-sm" class="font-label text-body-sm text-on-surface-muted">도면 용어</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${term.official}</h3>
+              </div>
+              <div class="bg-cobalt-tint p-2.5 border-2 border-cobalt-blue rounded-sm flex flex-col gap-0.5">
+                <span data-design-text-token="body-sm" class="font-label text-body-sm text-on-cobalt-tint">현장 용어</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-cobalt-tint">${term.slang}</p>
+              </div>
+            </header>
+            <div class="bg-safety-amber-bg border-2 border-safety-amber rounded-sm p-2.5 flex flex-col gap-0.5">
+              <span data-design-text-token="body-sm" class="font-label text-body-sm text-on-safety-amber-bg">비유 메모</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-safety-amber-bg">${term.analogy}</p>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-signal-green text-headline-md shrink-0" aria-hidden="true">tips_and_updates</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><strong class="font-label">체크 메모:</strong> ${term.tip}</p>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        syncOptionalPanelsUI();
+      }
+
+      function renderDict() {
+        const grid = document.getElementById("dict-grid");
+        const q = state.dictSearch.trim().toLowerCase();
+
+        const filtered = TERMS.filter((t) => {
+          const matchCat = state.dictCat === "all" || t.cat === state.dictCat;
+          const matchAlias = t.aliases.some((a) => a.toLowerCase().includes(q));
+          const matchQ = !q ||
+            matchAlias ||
+            t.official.toLowerCase().includes(q) ||
+            t.slang.toLowerCase().includes(q) ||
+            t.analogy.toLowerCase().includes(q) ||
+            t.tip.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        document.getElementById("dict-count-badge").textContent = `총 ${filtered.length}개 용어`;
+        grid.innerHTML = "";
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="md:col-span-2 bg-surface-container border-2 border-outline rounded p-6 text-center flex flex-col items-center gap-3">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">일치하는 용어가 없습니다</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">교재에 없는 현장어는 실습 교사나 선임자에게 확인하세요.</p>
+              <button type="button" id="reset-dict-filters-btn" class="min-h-[44px] px-4 py-2 bg-surface text-cobalt-blue border-2 border-cobalt-blue rounded-sm font-label text-body-md hover:bg-cobalt-tint">필터 초기화</button>
+            </div>
+          `;
+          document.getElementById("reset-dict-filters-btn").addEventListener("click", () => {
+            state.dictSearch = "";
+            state.dictCat = "all";
+            document.getElementById("dict-search-input").value = "";
+            document.querySelectorAll(".dict-cat-btn").forEach((b) => {
+              const isAct = b.dataset.cat === "all";
+              b.setAttribute("aria-pressed", isAct ? "true" : "false");
+              b.className = isAct
+                ? `${CLASS_DICT_CAT_BASE} bg-cobalt-blue text-on-cobalt-blue border-cobalt-blue`
+                : `${CLASS_DICT_CAT_BASE} bg-surface text-on-surface border-outline hover:border-cobalt-blue`;
+            });
+            renderDict();
+          });
+          return;
+        }
+
+        filtered.forEach((t) => {
+          const src = cleanSource(t.source);
+          const srcHtml = src
+            ? `<span data-design-text-token="body-md" class="px-2.5 py-0.5 bg-surface-muted text-on-surface border-2 border-outline rounded-sm font-label text-body-md">${src}</span>`
+            : "";
+          const card = document.createElement("article");
+          card.setAttribute("data-component-id", "card-elevated");
+          card.setAttribute("data-component-type", "card");
+          card.setAttribute("data-component-variant", "outlined");
+          card.className = "bg-surface-container text-on-surface-container border-2 border-outline rounded p-4 sm:p-panel-pad flex flex-col gap-3";
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              ${srcHtml}
+              <span data-design-text-token="body-md" class="font-mono text-body-md text-on-surface-muted">별칭: ${t.aliases.slice(0, 3).join(", ")}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-b-2 border-outline pb-3">
+              <div class="bg-surface p-3 border-2 border-outline rounded-sm flex flex-col gap-1">
+                <span data-design-text-token="body-md" class="font-label text-body-md text-on-surface-muted">1. 도면 용어</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">${t.official}</h2>
+              </div>
+              <div class="bg-cobalt-tint p-3 border-2 border-cobalt-blue rounded-sm flex flex-col gap-1">
+                <span data-design-text-token="body-md" class="font-label text-body-md text-on-cobalt-tint">2. 현장 용어</span>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-cobalt-tint">${t.slang}</p>
+              </div>
+            </div>
+
+            <div class="bg-safety-amber-bg border-2 border-safety-amber rounded-sm p-3.5 flex flex-col gap-1">
+              <span data-design-text-token="body-md" class="font-label text-body-md text-on-safety-amber-bg">3. 비유 메모</span>
+              <p data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-on-safety-amber-bg">${t.analogy}</p>
+            </div>
+
+            <div class="bg-surface border-2 border-outline rounded-sm p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-signal-green text-headline-md shrink-0" aria-hidden="true">tips_and_updates</span>
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="body-md" class="font-label text-body-md text-on-surface">4. 체크 메모</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${t.tip}</p>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function renderQuizSummary() {
+        const s = QUIZ.summaries[state.quizDefectId];
+        document.getElementById("learn-proc-code").textContent = s.code;
+        document.getElementById("learn-proc-title").textContent = s.title;
+        document.getElementById("learn-proc-desc").textContent = s.desc;
+        document.getElementById("learn-official").textContent = s.official;
+        document.getElementById("learn-slang").textContent = s.slang;
+        document.getElementById("learn-kpi-1").textContent = s.kpi1;
+        document.getElementById("learn-kpi-2").textContent = s.kpi2;
+        document.getElementById("learn-tip").textContent = s.tip;
+
+        const kpi3Box = document.getElementById("learn-kpi-3-box");
+        const kpiGrid = document.getElementById("learn-kpi-grid");
+        if (s.kpi3 && s.kpi3.trim() !== "") {
+          kpi3Box.hidden = false;
+          document.getElementById("learn-kpi-3").textContent = s.kpi3;
+          kpiGrid.className = "grid grid-cols-1 sm:grid-cols-3 gap-2";
+        } else {
+          kpi3Box.hidden = true;
+          document.getElementById("learn-kpi-3").textContent = "";
+          kpiGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        }
+
+        document.querySelectorAll(".quiz-defect-tab").forEach((tab) => {
+          const active = tab.dataset.quizDefect === state.quizDefectId;
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+          tab.className = active
+            ? `${CLASS_QUIZ_TAB_BASE} bg-cobalt-blue text-on-cobalt-blue border-cobalt-blue`
+            : `${CLASS_QUIZ_TAB_BASE} bg-bezel-surface text-on-bezel-surface border-bezel-border hover:border-cobalt-blue`;
+        });
+      }
+
+      function getQuizQuestions() {
+        return QUIZ.questions.filter((q) => q.defectId === state.quizDefectId);
+      }
+
+      function getDeterministicOptions(item) {
+        const qIndex = QUIZ.questions.indexOf(item);
+        let hash = (qIndex + 1) * 2654435761;
+        for (let i = 0; i < item.q.length; i++) {
+          hash = (hash * 31 + item.q.charCodeAt(i)) >>> 0;
+        }
+        const mapped = item.options.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        let seed = hash || 1;
+        for (let i = mapped.length - 1; i > 0; i--) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          const j = seed % (i + 1);
+          const temp = mapped[i];
+          mapped[i] = mapped[j];
+          mapped[j] = temp;
+        }
+        return mapped;
+      }
+
+      function setNextQuizBtnEnabled(enabled, isLast) {
+        const nextBtn = document.getElementById("next-quiz-btn");
+        const nextLabel = document.getElementById("next-quiz-btn-label");
+        nextLabel.textContent = isLast ? "결과 보기" : "다음 퀴즈 문제 이동";
+        nextBtn.disabled = !enabled;
+        nextBtn.className = enabled
+          ? "w-full min-h-touch-target px-5 py-3 bg-cobalt-blue text-on-cobalt-blue border-2 border-cobalt-blue rounded font-label text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-90"
+          : "w-full min-h-touch-target px-5 py-3 bg-surface-muted text-on-surface-muted border-2 border-outline rounded font-label text-label-lg inline-flex items-center justify-center gap-2 cursor-not-allowed";
+      }
+
+      function renderQuiz() {
+        const questions = getQuizQuestions();
+        const activePanel = document.getElementById("quiz-active-panel");
+        const resultPanel = document.getElementById("quiz-result-panel");
+
+        document.getElementById("quiz-score-badge").textContent = `점수 ${state.quizScore} / ${questions.length}`;
+
+        if (state.quizFinished) {
+          activePanel.hidden = true;
+          resultPanel.hidden = false;
+          document.getElementById("quiz-q-num").textContent = `완료 (${questions.length} / ${questions.length})`;
+          document.getElementById("quiz-result-title").textContent = `${questions.length}문제 중 ${state.quizScore}문제 정답`;
+          document.getElementById("quiz-result-desc").textContent =
+            state.quizScore === questions.length
+              ? "전 문항 정답입니다. 다른 불량 유형도 이어서 확인해 보세요."
+              : "해설과 좌측 요약을 확인한 뒤 다시 풀어 보세요.";
+          return;
+        }
+
+        activePanel.hidden = false;
+        resultPanel.hidden = true;
+
+        const item = questions[state.quizIdx];
+        const isLast = state.quizIdx === questions.length - 1;
+        state.answeredCurrent = false;
+        document.getElementById("quiz-q-num").textContent = `문제 ${state.quizIdx + 1} / ${questions.length}`;
+        document.getElementById("quiz-question").textContent = item.q;
+        setNextQuizBtnEnabled(false, isLast);
+
+        const fb = document.getElementById("quiz-feedback");
+        fb.hidden = true;
+        setBadge(document.getElementById("quiz-feedback-source"), "");
+
+        const shuffledOptions = getDeterministicOptions(item);
+
+        const opts = document.getElementById("quiz-options");
+        opts.innerHTML = "";
+        shuffledOptions.forEach((optObj, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt-btn w-full min-h-touch-target px-4 py-3 bg-surface text-on-surface border-2 border-outline rounded flex items-center gap-3 text-left hover:border-cobalt-blue";
+          btn.innerHTML = `<span data-design-text-token="body-md" class="font-mono text-body-md text-cobalt-blue tabular-nums">${idx + 1}.</span><span data-design-text-token="body-md" class="font-body text-body-md">${optObj.text}</span>`;
+          btn.addEventListener("click", () => {
+            if (state.answeredCurrent) return;
+            state.answeredCurrent = true;
+            if (optObj.isCorrect) state.quizScore += 1;
+
+            document.getElementById("quiz-score-badge").textContent = `점수 ${state.quizScore} / ${questions.length}`;
+
+            document.querySelectorAll(".quiz-opt-btn").forEach((b, bIdx) => {
+              b.disabled = true;
+              if (shuffledOptions[bIdx].isCorrect) {
+                b.className = "quiz-opt-btn w-full min-h-touch-target px-4 py-3 bg-signal-green text-on-signal-green border-2 border-signal-green rounded flex items-center gap-3 text-left cursor-default";
+              } else if (bIdx === idx && !optObj.isCorrect) {
+                b.className = "quiz-opt-btn w-full min-h-touch-target px-4 py-3 bg-safety-amber-bg text-on-safety-amber-bg border-2 border-safety-amber rounded flex items-center gap-3 text-left cursor-default";
+              } else {
+                b.className = "quiz-opt-btn w-full min-h-touch-target px-4 py-3 bg-surface text-on-surface-muted border-2 border-outline rounded flex items-center gap-3 text-left cursor-default opacity-80";
+              }
+            });
+
+            fb.hidden = false;
+            fb.className = optObj.isCorrect
+              ? "bg-signal-green-tint text-on-signal-green-tint border-2 border-signal-green rounded p-4 flex flex-col gap-2"
+              : "bg-safety-amber-bg text-on-safety-amber-bg border-2 border-safety-amber rounded p-4 flex flex-col gap-2";
+            document.getElementById("quiz-feedback-title").textContent = optObj.isCorrect ? "정답입니다" : "오답 — 해설 확인";
+            document.getElementById("quiz-feedback-desc").textContent = item.exp;
+            setBadge(document.getElementById("quiz-feedback-source"), item.source);
+            setNextQuizBtnEnabled(true, isLast);
+          });
+          opts.appendChild(btn);
+        });
+      }
+
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => copyViaTextarea(text));
+        }
+        return copyViaTextarea(text);
+      }
+
+      function copyViaTextarea(text) {
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            const ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (ok) resolve();
+            else reject(new Error("copy failed"));
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      document.querySelectorAll(".nav-view-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchView(btn.dataset.view);
+        });
+      });
+
+      document.getElementById("toggle-cases-btn").addEventListener("click", () => {
+        state.casesExpanded = !state.casesExpanded;
+        syncOptionalPanelsUI();
+        if (state.casesExpanded) {
+          document.getElementById("cases-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      document.getElementById("collapse-cases-btn").addEventListener("click", () => {
+        state.casesExpanded = false;
+        syncOptionalPanelsUI();
+      });
+
+      document.getElementById("toggle-terms-btn").addEventListener("click", () => {
+        state.termsExpanded = !state.termsExpanded;
+        syncOptionalPanelsUI();
+        if (state.termsExpanded) {
+          document.getElementById("terminology-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      document.getElementById("collapse-terms-btn").addEventListener("click", () => {
+        state.termsExpanded = false;
+        syncOptionalPanelsUI();
+      });
+
+      document.querySelectorAll(".defect-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.defectId = tab.dataset.defectId;
+          state.stepIdx = 0;
+          state.tagFilter = "";
+          state.tagStepIdx = null;
+          state.tagSource = "";
+          state.tagNote = "";
+          saveDiagnosisState();
+          renderDefectWorkspace();
+          renderTerminology();
+        });
+      });
+
+      document.querySelectorAll(".step-seq-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.stepIdx = Number(btn.dataset.step);
+          saveDiagnosisState();
+          renderDefectWorkspace();
+        });
+      });
+
+      document.getElementById("complete-step-btn").addEventListener("click", () => {
+        state.completedSteps[state.defectId][state.stepIdx] = true;
+        if (state.stepIdx < 3) {
+          state.stepIdx += 1;
+        }
+        saveDiagnosisState();
+        renderDefectWorkspace();
+      });
+
+      document.getElementById("reset-progress-btn").addEventListener("click", () => {
+        state.completedSteps[state.defectId] = [false, false, false, false];
+        const prefix = `${state.defectId}-`;
+        Object.keys(state.checkedItems).forEach((key) => {
+          if (key.startsWith(prefix)) {
+            delete state.checkedItems[key];
+          }
+        });
+        state.stepIdx = 0;
+        saveDiagnosisState();
+        renderDefectWorkspace();
+      });
+
+      document.getElementById("term-search-input").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderTerminology();
+      });
+
+      document.getElementById("term-search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        renderTerminology();
+        if (state.searchQuery.trim()) {
+          state.termsExpanded = true;
+          syncOptionalPanelsUI();
+          document.getElementById("terminology-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      document.getElementById("mobile-search-jump-btn").addEventListener("click", () => {
+        state.termsExpanded = true;
+        syncOptionalPanelsUI();
+        document.getElementById("terminology-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("jump-to-terms-btn").addEventListener("click", () => {
+        state.termsExpanded = true;
+        syncOptionalPanelsUI();
+        document.getElementById("terminology-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("clear-tag-filter-btn").addEventListener("click", () => {
+        state.tagFilter = "";
+        state.tagStepIdx = null;
+        state.tagSource = "";
+        state.tagNote = "";
+        renderDefectWorkspace();
+        renderTerminology();
+      });
+
+      function buildSummaryReport() {
+        const defect = DEFECTS[state.defectId];
+        const currentStep = defect.steps[state.stepIdx];
+        const doneCount = state.completedSteps[state.defectId].filter(Boolean).length;
+        const checkedList = currentStep.checks.filter((_, cIdx) => {
+          const key = `${state.defectId}-${state.stepIdx}-${cIdx}`;
+          return !!state.checkedItems[key];
+        });
+        const checkedText = checkedList.length > 0
+          ? checkedList.map((item) => `- [완료] ${item}`).join("\n")
+          : "- 없음";
+
+        const lines = [
+          "[불량 진단 조치 요약]",
+          `불량 유형: ${defect.code} ${defect.title}`
+        ];
+        if (state.tagFilter) {
+          lines.push(`선택 원인 태그: ${state.tagFilter}`);
+        }
+        lines.push(
+          `완료 단계: ${doneCount} / 4 단계 완료`,
+          `현재 단계: ${state.stepIdx + 1}단계 ${currentStep.title}`,
+          "현재 단계 체크 완료:",
+          checkedText,
+          `안전·실수 방지 주의: ${currentStep.caution}`
+        );
+        return lines.join("\n");
+      }
+
+      document.getElementById("copy-report-btn").addEventListener("click", () => {
+        const report = buildSummaryReport();
+        const label = document.getElementById("copy-report-label");
+
+        if (copyTimer) clearTimeout(copyTimer);
+
+        copyTextWithFallback(report).then(() => {
+          label.textContent = "복사 완료";
+          copyTimer = setTimeout(() => {
+            label.textContent = "조치 요약 복사";
+          }, 2500);
+        }).catch(() => {
+          label.textContent = "복사 실패, 직접 선택해 복사하세요";
+          copyTimer = setTimeout(() => {
+            label.textContent = "조치 요약 복사";
+          }, 3000);
+        });
+      });
+
+      document.getElementById("open-a4-btn").addEventListener("click", () => {
+        const modal = document.getElementById("a4-sheet-modal");
+        modal.hidden = false;
+        renderA4Sheet();
+        modal.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("close-a4-btn").focus({ preventScroll: true });
+      });
+
+      document.getElementById("print-a4-btn").addEventListener("click", () => {
+        document.body.classList.add("printing-a4");
+        window.print();
+      });
+
+      window.addEventListener("afterprint", () => {
+        document.body.classList.remove("printing-a4");
+      });
+
+      function closeA4Modal() {
+        const modal = document.getElementById("a4-sheet-modal");
+        if (!modal.hidden) {
+          modal.hidden = true;
+          document.body.classList.remove("printing-a4");
+          document.getElementById("open-a4-btn").focus();
+        }
+      }
+
+      document.getElementById("close-a4-btn").addEventListener("click", closeA4Modal);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !document.getElementById("a4-sheet-modal").hidden) {
+          closeA4Modal();
+        }
+      });
+
+      document.querySelectorAll(".dict-cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.dictCat = btn.dataset.cat;
+          document.querySelectorAll(".dict-cat-btn").forEach((b) => {
+            const isAct = b.dataset.cat === state.dictCat;
+            b.setAttribute("aria-pressed", isAct ? "true" : "false");
+            b.className = isAct
+              ? `${CLASS_DICT_CAT_BASE} bg-cobalt-blue text-on-cobalt-blue border-cobalt-blue`
+              : `${CLASS_DICT_CAT_BASE} bg-surface text-on-surface border-outline hover:border-cobalt-blue`;
+          });
+          renderDict();
+        });
+      });
+
+      document.getElementById("dict-search-input").addEventListener("input", (e) => {
+        state.dictSearch = e.target.value;
+        renderDict();
+      });
+
+      document.getElementById("dict-search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        renderDict();
+      });
+
+      document.querySelectorAll(".quiz-defect-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.quizDefectId = tab.dataset.quizDefect;
+          state.quizIdx = 0;
+          state.quizScore = 0;
+          state.quizFinished = false;
+          state.answeredCurrent = false;
+          renderQuizSummary();
+          renderQuiz();
+        });
+      });
+
+      document.getElementById("next-quiz-btn").addEventListener("click", () => {
+        if (!state.answeredCurrent) return;
+        const questions = getQuizQuestions();
+        if (state.quizIdx < questions.length - 1) {
+          state.quizIdx += 1;
+        } else {
+          state.quizFinished = true;
+        }
+        renderQuiz();
+      });
+
+      document.getElementById("retry-quiz-btn").addEventListener("click", () => {
+        state.quizIdx = 0;
+        state.quizScore = 0;
+        state.quizFinished = false;
+        state.answeredCurrent = false;
+        renderQuiz();
+      });
+
+      loadDiagnosisState();
+      switchView("diagnosis");
+      renderDefectWorkspace();
+      renderTerminology();
+      renderDict();
+      renderQuizSummary();
+      renderQuiz();
+    })();
+  </script>
+
+
+</body></html>
